@@ -110,11 +110,11 @@ FILES (sha256  lines  name) — BUILD.txt excluded to avoid self-reference
   de578dc3368f221f8d2ce9e8c1dbd7d801cb9b963569e72c6ab030e393548ce2     677  CollarReduction.lean
   3db265b14fa56919a448095b774ef386d15db8ad8a69c4814d8ff7a59de78831    1055  FiniteThreshold.lean
   d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb      21  LICENSE
-  97179f7efbff58616ef2b87eb33971c4e05a62c939b1137b9f21d58af1b31a8f     770  README.md
+  6e01189970171d6bc20c6834f131e3c7533b0ade83b3e80956365120a97612f8     777  README.md
   83144a8dd3d8bd2277d1473ac4be6141b2d1520a1629d2d9196a22b01996576b     417  Solution.lean
   ee4a214a5a9c48b35b3454d420b700206cf42d363cf1fb99c9c3e8cc917a4298     656  TwoCollarCounterexample.lean
   e9d291b4f9d5cf82306f20ed15555a62a4ff1fdb481db1d7144efde1ee4f4543      38  comparator.json
-  4986c4efe75275a9aeaae0cb8d28a15de0c89f00649bd0a65821ff8a13034412     377  formalization.yaml
+  0df7f6e0e53defe08ad5f43dcfeaa515d0a2fadb8205b274db2501f6ac238980     383  formalization.yaml
   dacffa614b1b8452b5e632a5cb218b4c78f5a877d66c2ece5bb816ecd947ef95     116  lake-manifest.json
   254d22aa112938ecd61139d5c731015a5abce7c0683fc608daf6531a9851eccc      25  lakefile.toml
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a       1  lean-toolchain

@@ -88,12 +88,17 @@ numbers `b w i n` converge to the even correlations `Re ⟪w, T^(2n) w⟫`.
 | 2 | `logConvex_geometric_limit` | This sharp bound passes to pointwise limits; constants and cutoffs may vary along the family. |
 | 3 | `norm_le_of_cofinal_trial_word_moments` | If, for each word, trial moment sequences that are nonnegative, log-convex and eventually bounded by `C q^(2n)` occur frequently along `l`, then `‖T‖ ≤ q`. `C` and the cutoff may depend on the trial. |
 | 4 | `norm_le_of_cofinal_shell_losses` | Squared predictor norms that contract by `q²` at every collar, compared with the trial moment at the full separation, give, for `0 < q < 1` (with nonnegative log-convex trial moments, as in 3), `‖T‖ ≤ q`, so `‖T‖ < 1`. |
-| 5 | `norm_le_of_cofinal_finite_shell_losses` | Finite windows, for `0 < q < 1`: at separation `2n`, only the first `n` collar losses are needed, each at least a fraction `1 − q²` of the incoming squared norm, with a word-dependent bound on the initial squared norm and `b w i n ≤ ‖M_n‖²`. Conclusion `‖T‖ ≤ q`, so `‖T‖ < 1`. |
+| 5 | `norm_le_of_cofinal_finite_shell_losses` | Finite windows, for `0 < q < 1`: at separation `2n`, only the first `n` collar losses are needed, each at least a fraction `1 − q²` of the incoming squared norm, with one bound on the initial squared norm per word, serving every window, and `b w i n ≤ ‖M_n‖²`. Conclusion `‖T‖ ≤ q`, so `‖T‖ < 1`. |
 | 6 | `finite_restarted_budget_geometric` | If `B ≥ 0` and `∑_{j<k≤N} v_k ≤ B v_j` for all `j ≤ N`, then `v_N ≤ (1+B)(B/(1+B))^N v_0`. |
-| 7 | `norm_le_of_cofinal_restarted_budgets` | A common restarted budget `B > 0` on finite trial windows gives `‖T‖ ≤ √(B/(1+B)) < 1`. |
+| 7 | `norm_le_of_cofinal_restarted_budgets` | A common restarted budget `B > 0` on finite trial windows gives `‖T‖ ≤ √(B/(1+B)) < 1`. Each word has one bound `A` on the initial squared norm `‖M_0‖²` that serves every window; for each `n`, windows of length `n` on which the budget holds and `b w i n ≤ ‖M_n‖²` (the endpoint squared norm bounds the trial moment) occur frequently along `l`. |
 | 8 | `finite_two_collar_geometric` | If `v_0 ≥ 0`, `v` is nonincreasing on a window, and `v_{j+1} + v_{j+2} ≤ (t + t²) v_j` with `0 < t ≤ 1`, then `v_N ≤ t^N v_0 / t`. |
-| 9 | `norm_le_of_cofinal_two_collar_budgets` | A common two-collar constant `0 < t < 1` on finite trial windows, on which the squared predictor norms are nonincreasing, gives `‖T‖ ≤ √t`, so `‖T‖ < 1`. |
-| 10 | `norm_le_of_cofinal_full_future_budgets` | Future-only predictors at the full separation: if the moment is at most `C √v_{2n}` and a restarted budget holds through `2n`, then `‖T‖ ≤ √(B/(1+B)) < 1`. |
+| 9 | `norm_le_of_cofinal_two_collar_budgets` | A common two-collar constant `0 < t < 1` on finite trial windows, on which the squared predictor norms are nonincreasing, gives `‖T‖ ≤ √t`, so `‖T‖ < 1`. As in 7, each word has one bound `A` on `‖M_0‖²` that serves every window, and on the windows `b w i n ≤ ‖M_n‖²`; for each `n`, such windows occur frequently along `l`. |
+| 10 | `norm_le_of_cofinal_full_future_budgets` | Future-only predictors at the full separation: if the moment is at most `C √v_{2n}` and a restarted budget holds through `2n`, then `‖T‖ ≤ √(B/(1+B)) < 1`. Each word has one bound `A` on `v_0` and one coefficient `C`, and both serve every window; for each `n`, such windows occur frequently along `l`, as in 7. |
+
+**One initial bound per word (statements 5, 7, 9 and 10).** The bound on the initial size, and in
+statement 10 the coefficient `C`, depend only on the word, not on the window length `n` or the trial
+level. If they could grow with `n`, every hypothesis would hold for `T = I`, whose moments
+`⟪w, T^(2n) w⟫ = ‖w‖²` do not decay, and the conclusion would be false.
 
 **The dense-set step (proved in Lean, not compared).** `CollarReduction.lean` also proves
 `dense_even_moment_gap`: if `q > 0` and every `x` in a dense set has `‖⟪x, T^(2n) x⟫‖ ≤ C_x q^(2n)`
@@ -187,7 +192,9 @@ cofinal successful trial levels**, such that
 **What E is not.** A stronger, **all-reading** form asks for one `t ∈ (0, 1)`, independent of
 Λ, k, the window, j and the reading F, with `v_{j+1} + v_{j+2} ≤ (t + t²) v_j`, where
 `v_j = E[E[F | G_j]²]`. **A spectral gap does not imply this form.** In a gapped three-mode Gaussian
-model it fails for one linear reading (§9, proved in Lean at noise level d = 0). The bounded reading
+model it fails for one linear reading (§9: the coefficient plateau, and the projection formula at noise level
+d = 0, are proved in Lean; the identification of Gaussian conditional expectation with this projection, a standard
+fact, is not formalized). The bounded reading
 sgn F has the same plateau shape (observed by Astra; written proof in our
 review, not formalized). For the manuscript's stopped law, the
 all-reading form is neither proved nor shown false. The model does not refute E as stated above
@@ -632,7 +639,7 @@ Here `Ĥ_p` is the predictor's generic plus minimizing-predictor part, `h = j(L�
     for the structural statements, odd L and the stated j.
   - It says nothing about E, which stays open, and it does not touch weak coupling.
 
-## 9. The two-collar counterexample (proved in Lean)
+## 9. The two-collar counterexample (proved in Lean at d = 0, in part; see “Outside the kernel”)
 
 Three independent stationary Gaussian AR(1) modes with coefficients 1/6, 1/3, 1/2 (reversible,
 centred transfer norm 1/2), mode variances `A_l = d + Σ_k 1/(1 − λ_k λ_l)`, independent observation
@@ -657,8 +664,8 @@ at most `q^(2j)` of its original variance.
 **Outside the kernel.** The model was first given as a written proof by Astra;
 we re-derived it and formalized it here. Not formalized: the `d > 0` case of statements 14–16 (a
 cubic minimum-phase factor); that Gaussian conditional expectation is orthogonal projection onto
-the closed linear span; the Markov and independent-noise identity that supplies the hypothesis
-`hmarkov` of statement 17; the bounded reading `sgn F` and the finite-window numbers.
+the closed linear span; the model's instances of the hypotheses of statement 17: the transfer bound `‖T‖ ≤ 1/2` and the
+Markov and independent-noise identity `hmarkov`; the bounded reading `sgn F` and the finite-window numbers.
 
 **Scope.** This is an abstract model, not the manuscript's stopped law. No reading of that law
 with cancelling collars has been exhibited.

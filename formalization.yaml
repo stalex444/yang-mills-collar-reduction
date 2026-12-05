@@ -13,10 +13,14 @@ project:
     Re <w, T^(2n) w>, each of several collar-decay hypotheses with one common
     rate (relative shell loss, a restarted future budget, a two-collar
     inequality, future-only predictors at the full separation) gives
-    ||T|| < 1. Also: a fixed-buffer interlacing lemma, and a gapped
-    three-mode Gaussian model in which the uniform two-collar inequality
-    fails for one linear reading (its bounded sign has the same plateau,
-    outside the kernel), so a spectral gap does not imply that form. On
+    ||T|| < 1. Also: a fixed-buffer interlacing lemma, and, for a gapped
+    three-mode Gaussian model, the coefficient plateau and the Hilbert-space
+    projection formula at zero noise, by which the uniform two-collar
+    inequality fails for one linear reading, so a spectral gap does not
+    imply that form. That Gaussian conditional expectation is this
+    projection, the application of the abstract retention bound to the
+    model, and the same plateau shape for the bounded sign are supplied outside
+    the kernel. On
     finite probability spaces: the collar-move identities (the same-cell
     heat bath displaces a predictor by exactly 2W, any same-cell coupling by
     at most 4W, and W is bounded by the two-collar loss) and the
@@ -207,7 +211,9 @@ fidelity:
     seminormed groups (statements 5, 7, 9) or of reals (4, 6, 8, 10); trial
     moments are arbitrary reals converging along a filter to
     Re <w, T^(2n) w>. (b) ONE RATE. Each reduction needs one rate common to
-    all words and trial levels; prefactors may depend on the word. (c) THE
+    all words and trial levels; prefactors may depend on the word. In
+    statements 5, 7, 9 and 10 each word has one bound on the initial size
+    (and, in 10, one coefficient C) that serves every window. (c) THE
     COUNTEREXAMPLE. Statement 13 is exact arithmetic on the coefficients, and its
     decay bound v j <= (1/4)^j Var F is proved for every noise level d >= 0.
     That v j is the future-only predictor variance (14-16) is proved at
@@ -272,7 +278,7 @@ alignment:
       lean: "YMCollarReduction.norm_le_of_cofinal_restarted_budgets"
       module: "Solution"
       status: "proved"
-      note: "||T|| <= sqrt(B/(1+B)) < 1."
+      note: "One bound A on ||M 0||^2 per word serves every window; b w i n <= ||M n||^2; ||T|| <= sqrt(B/(1+B)) < 1."
     - source: "this work: two-collar inequality forces geometric decay"
       lean: "YMCollarReduction.finite_two_collar_geometric"
       module: "Solution"
@@ -282,12 +288,12 @@ alignment:
       lean: "YMCollarReduction.norm_le_of_cofinal_two_collar_budgets"
       module: "Solution"
       status: "proved"
-      note: "||T|| <= sqrt t < 1."
+      note: "One bound A on ||M 0||^2 per word serves every window; b w i n <= ||M n||^2; ||T|| <= sqrt t < 1."
     - source: "this work: future-only predictors at the full separation"
       lean: "YMCollarReduction.norm_le_of_cofinal_full_future_budgets"
       module: "Solution"
       status: "proved"
-      note: "Moment bounded by C sqrt(v (2n)); budget through 2n."
+      note: "One bound A on v 0 and one coefficient C per word serve every window; moment bounded by C sqrt(v (2n)); budget through 2n."
     - source: "this work: fixed-buffer rank-one interlacing"
       lean: "YMCollarReduction.fixed_buffer_interlacing"
       module: "Solution"
