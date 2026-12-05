@@ -15,7 +15,14 @@ source-based), those five were removed from the compared set because their claim
 log-convex lemmas (logConvex_geometric_bound, logConvex_geometric_limit; formerly statements 1-2) and
 three facts about conditional variance (A1_W_isLeast, A2_heatBath, A3_coupling_le; formerly
 statements 16-18). They are still proved in CollarReduction and FiniteThreshold (README sections 3,
-6.2(b) and 10). The remaining statements were renumbered 1-16 and no statement changed.
+6.2(b) and 10). The remaining statements were renumbered 1-16 and no statement changed. Later
+the same day statement 15 (B4_two_collar) was trimmed to three conclusions: the ranges of eta and
+t, and the two-collar inequality, which is this development's. Its other four
+conclusions (the decrease of the v j, the total-variance identity, the level-set bound's instance
+for each predictor, and 0 <= v 0) are still proved, as conclusions of FiniteThreshold.B4_two_collar,
+and are not compared (README sections 6.1(d)-(e) and 10). Statement 15's proof in Solution now
+takes the three conclusions from that theorem. No other statement changed, and the proof modules
+did not change.
 
 SCOPE
   Sixteen compared theorems (namespace YMCollarReduction), listed in comparator.json and in
@@ -39,7 +46,7 @@ TOOLCHAIN
   scratch (the project build directory was deleted before the final build). On 2026-12-04 they
   were compiled in a newly created package folder, and Challenge and Solution were recompiled
   after the renumbering. On 2026-12-05 Challenge and Solution were recompiled in that folder after
-  the later removals; the proof modules were not changed.
+  the later removals and again after the trim of statement 15; the proof modules were not changed.
 
 PORT
   The four proof modules were first developed against Lean 4.31.0 / Mathlib fabf563a. Porting to
@@ -65,9 +72,12 @@ ELABORATED STATEMENT IDENTITY (2026-12-05)
   reprStr of the value for the twenty-three definitions, after replacing every binder name by
   one fixed name.
   PASS: 39/39 constants identical (types, and values of the twenty-three definitions).
-  Output size: 4309964 bytes each.
-  Output SHA256: 2a66ef4f47c5b78da0827eee64e87c81f38586fdd9603d6db1274c9c5d2ab204
-  Every line of this output occurs in the earlier 2026-12-05 output (44/44 constants, 4397523
+  Output size: 4277234 bytes each.
+  Output SHA256: a74872bc1206588586c26c81ad903e2d105b757d5996e80b5afa1206503e812e
+  Every record except B4_two_collar's (the trimmed statement 15) is byte-identical to the
+  record in the output from before the trim (39/39 constants, 4309964 bytes, SHA256
+  2a66ef4f47c5b78da0827eee64e87c81f38586fdd9603d6db1274c9c5d2ab204). Every line of that output
+  occurs in the earlier 2026-12-05 output (44/44 constants, 4397523
   bytes, SHA256 54effff66e572d6e75a6ada75e5bfacf0285a13556434f6b3341c305915934ee), which also held
   the five statements removed last; that output's records were in turn byte-identical to the
   2026-12-04 output (49/49 constants, 12352623 bytes, SHA256
@@ -101,17 +111,20 @@ AXIOM AUDIT — #print axioms (2026-12-05)
 
 METADATA CHECKS (2026-12-05)
   formalization.yaml parses; its alignment lists the sixteen comparator.json declarations in
-  order. The development source is type original-proof with relationship other; the four
+  order. The development source is type original-proof with relationship other; the seven
   prior-work sources (Durrett; the classical log-convex and conditional-variance facts; Chung;
-  Chen and Wang) have relationship background, because the results they supply are proved here
-  but not compared. The registry's provenance contract (PalomarSubmission
-  scripts/submission_contract.py at 14aa8d6b3c2f14a8540605e37144560b9a00e7e7,
+  Chen and Wang; Cheeger; Lawler and Sokal; Levin and Peres) have relationship background,
+  because the results they supply, in the finite-space form used here, are proved here but not
+  compared. The registry's provenance
+  contract (PalomarSubmission scripts/submission_contract.py at
+  c24b5f1d249c7ada417b13c4875b126a40b693eb,
   load_formalization_metadata and normalized_provenance) passes and derives result_origin
   "original". A local provenance and count checker, run against this folder: clean.
   Challenge.lean imports Mathlib only; its sixteen proof placeholders are the only ones.
 
 INDEPENDENT CHECKER SCOPE
-  Comparator was run locally on 2026-12-05 (lake comparator --inadvisably-no-sandbox, with
+  Comparator was run locally on 2026-12-05, last after the trim of statement 15
+  (lake comparator --inadvisably-no-sandbox, with
   comparator.json; enable_nanoda true; permitted axioms propext, Quot.sound, Classical.choice):
   the NanoDa kernel and the Lean default kernel both accept the solution for the sixteen
   compared declarations. This build record does not claim any registry decision, registration,
@@ -121,15 +134,15 @@ FILES (sha256  lines  name) — BUILD.txt excluded to avoid self-reference
   dbb0fd9c77ca5b0b15dbfb0529b65cb1ebcebe382a9e22fde5b7be4819160d45      26  .github/workflows/palomar-preflight.yml
   b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e       1  .gitignore
   3d0567346453b618cfc238bc975af6851cf522cdff1f8347f142102253be7dcd     118  BufferInterlacing.lean
-  441605af1e9ae66bd45b851099e80db8f0363f50fbcd99b8f0c65b2b6992a90e     360  Challenge.lean
+  d349b56fc699041ee7346ea4b3c02e50ea3052531bde923a3c3e7ede53fbdaa6     357  Challenge.lean
   de578dc3368f221f8d2ce9e8c1dbd7d801cb9b963569e72c6ab030e393548ce2     677  CollarReduction.lean
   3db265b14fa56919a448095b774ef386d15db8ad8a69c4814d8ff7a59de78831    1055  FiniteThreshold.lean
   d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb      21  LICENSE
-  b563403c5df9242518de3cda4231897924c207fe696b4daeb5d39dbe08261071     853  README.md
-  6378cfdf719156a2ab0c76caedcf2fbe767903487cff3e44a8c46a30b5fe542c     323  Solution.lean
+  0bb08d33ded57f3cbdc8427caad914815c6b9b86bfd3a64744bcc54c4ca82b90     870  README.md
+  f4fbd689e87dcd5873aa8bdfeb57c5e38f1c417b60d966d0f4cd4de91204173e     320  Solution.lean
   ee4a214a5a9c48b35b3454d420b700206cf42d363cf1fb99c9c3e8cc917a4298     656  TwoCollarCounterexample.lean
   26def6eceb5ba95165d3750b862a78c96d51f473488ad042fe06eecb84b824cd      28  comparator.json
-  00a6a82fa51ce4ad7c84156e2f352408c62930393b2082559ff712347d7033c1     399  formalization.yaml
+  06dcb5eb84db7a95b6f0e3705e5ad2418023fc157092460d65b31b4e15558afc     466  formalization.yaml
   dacffa614b1b8452b5e632a5cb218b4c78f5a877d66c2ece5bb816ecd947ef95     116  lake-manifest.json
   254d22aa112938ecd61139d5c731015a5abce7c0683fc608daf6531a9851eccc      25  lakefile.toml
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a       1  lean-toolchain

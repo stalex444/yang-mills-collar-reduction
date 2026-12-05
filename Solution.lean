@@ -301,12 +301,9 @@ theorem B4_two_collar {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p
       κ ≤ W p (c (j+2)) (thrLo (Yc p c F j) y) / Pr p (thrLo (Yc p c F j) y)) :
     (0 < etaOf κ ∧ etaOf κ ≤ 1) ∧
     ((Real.sqrt 5 - 1) / 2 ≤ tOf (etaOf κ) ∧ tOf (etaOf κ) < 1) ∧
-    (∀ j, vc p c F (j+1) ≤ vc p c F j) ∧
-    (∀ j, vc p c F (j+2) = vc p c F j - W p (c (j+2)) (Yc p c F j)) ∧
-    (∀ j, etaOf κ * vc p c F j ≤ W p (c (j+2)) (Yc p c F j)) ∧
-    (∀ j, vc p c F (j+1) + vc p c F (j+2) ≤ (tOf (etaOf κ) + tOf (etaOf κ) ^ 2) * vc p c F j) ∧
-    0 ≤ vc p c F 0 := by
-  exact FiniteThreshold.B4_two_collar hp c hchain F hF m hκ hup hlo
+    (∀ j, vc p c F (j+1) + vc p c F (j+2) ≤ (tOf (etaOf κ) + tOf (etaOf κ) ^ 2) * vc p c F j) := by
+  obtain ⟨hη, ht, -, -, -, htwo, -⟩ := FiniteThreshold.B4_two_collar hp c hchain F hF m hκ hup hlo
+  exact ⟨hη, ht, htwo⟩
 
 /-- **(16)** The same hypotheses give `v_N ≤ t^N · (v_0 / t)` for every window `N`. -/
 theorem B4_geometric {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}

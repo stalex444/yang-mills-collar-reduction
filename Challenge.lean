@@ -55,16 +55,17 @@ maps `c : Ω → ι` ("frozen data"), whose fibres are the conditioning cells; `
 `E Var(Y | c)` and `Pr p A = Σ p A`. Statements 15–16 rest on the classical level-set (Cheeger)
 bound, which is proved in the proof modules and not compared (README §6.1(e)). Three standard
 facts about conditional variance on finite spaces are also proved there and not compared
-(README §10).
+(README §10). So are the steps through which statement 15 is proved: along the chain the `v_j`
+decrease, `v_{j+2} = v_j − W p c_{j+2} Y_j` (total variance), and the level-set bound's instance
+`η v_j ≤ W p c_{j+2} Y_j` for each `Y_j` (README §6.1(d)–(e) and §10).
 
 14. `A4_collar` — on a refining chain `c_j`, with `Y_j = E[F | c_j]` and `v_j = E Y_j²`, for
     frozen data `C` finer than `c_{j+2}` and any event `G`: `W(p·1_G, C, Y_j) ≤ W(p, C, Y_j) ≤
     v_j − v_{j+2}`.
 15. `B4_two_collar` — on a refining chain `c_j` with centred `F`, if at every `j` all tail-side
     threshold ratios `W p c_{j+2} (1_A) / Pr p A` of `Y_j` about `m_j` (events `A` of positive
-    mass) are at least `κ > 0`, then `v_{j+2} = v_j − W p c_{j+2} Y_j`, `η v_j ≤ W p c_{j+2} Y_j`
-    and `v_{j+1} + v_{j+2} ≤ (t + t²) v_j`, with `η = 1 − √(1 − κ²)` and
-    `t = (√(9 − 4η) − 1)/2 < 1`.
+    mass) are at least `κ > 0`, then `v_{j+1} + v_{j+2} ≤ (t + t²) v_j` for every `j`, with
+    `η = 1 − √(1 − κ²) ∈ (0, 1]` and `t = (√(9 − 4η) − 1)/2 ∈ [(√5 − 1)/2, 1)`.
 16. `B4_geometric` — hence `v_N ≤ t^N · (v_0 / t)` for every `N`.
 -/
 
@@ -338,11 +339,7 @@ theorem B4_two_collar {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p
       κ ≤ W p (c (j+2)) (thrLo (Yc p c F j) y) / Pr p (thrLo (Yc p c F j) y)) :
     (0 < etaOf κ ∧ etaOf κ ≤ 1) ∧
     ((Real.sqrt 5 - 1) / 2 ≤ tOf (etaOf κ) ∧ tOf (etaOf κ) < 1) ∧
-    (∀ j, vc p c F (j+1) ≤ vc p c F j) ∧
-    (∀ j, vc p c F (j+2) = vc p c F j - W p (c (j+2)) (Yc p c F j)) ∧
-    (∀ j, etaOf κ * vc p c F j ≤ W p (c (j+2)) (Yc p c F j)) ∧
-    (∀ j, vc p c F (j+1) + vc p c F (j+2) ≤ (tOf (etaOf κ) + tOf (etaOf κ) ^ 2) * vc p c F j) ∧
-    0 ≤ vc p c F 0 := by
+    (∀ j, vc p c F (j+1) + vc p c F (j+2) ≤ (tOf (etaOf κ) + tOf (etaOf κ) ^ 2) * vc p c F j) := by
   sorry
 
 /-- **(16)** The same hypotheses give `v_N ≤ t^N · (v_0 / t)` for every window `N`. -/

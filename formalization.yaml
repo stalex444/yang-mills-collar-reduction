@@ -58,8 +58,9 @@ sources:
       expectation (Durrett, below); and the classical level-set (Cheeger)
       bound (B3_ratio, B4_energy_floor and threshold_exists; Chung and Chen
       and Wang, below; README section 6.1(e)). Statements 15-16 apply that
-      bound to nested conditional predictors, and statement 15 records, as
-      one conjunct, its instance for each predictor of the chain; the
+      bound to nested conditional predictors; its instance for each
+      predictor of the chain, the total-variance identity and the decrease
+      of the predictor variances are proved here and not compared; the
       two-collar inequality and its geometric decay are this development.
       Who drafted what is stated in README section 11. The dense-set step
       through which statements 1-3, 5, 7 and 8 are proved
@@ -110,11 +111,12 @@ sources:
       The classical sharp level-set (Cheeger) energy bound and its
       coarea/Cauchy-Schwarz proof. That bound and its intermediate lemmas
       (B3_ratio, B4_energy_floor, threshold_exists) are proved in this
-      repository and not compared. Statements 15-16 apply it, through
-      B4_energy_floor, to nested conditional predictors, identify the energy
-      with the two-collar variance loss, and obtain geometric decay through
-      statement 6; statement 15 records the bound's instance for each
-      predictor of the chain as one conjunct. README section 6.1(e) gives
+      repository and not compared. Statements 15-16 are proved by applying
+      it, through B4_energy_floor, to nested conditional predictors, whose
+      energy is the two-collar variance loss, and obtain geometric decay
+      through statement 6; the bound's instance for each predictor and that
+      total-variance identity are proved here and not compared. README
+      section 6.1(e) gives
       the translation and attribution. The Lean proof was developed
       independently before this source comparison.
   - title: "Cheeger's inequalities for general symmetric forms and existence criteria for spectral gap"
@@ -132,6 +134,41 @@ sources:
       README section 6.1(e); the nested-predictor application and its use in
       the collar reduction are this development. This paper was not used to
       draft the independently developed Lean proof.
+  - title: "A lower bound for the smallest eigenvalue of the Laplacian"
+    authors: ["J. Cheeger"]
+    id: "doi:10.1515/9781400869312-013"
+    type: "paper"
+    location: "Problems in Analysis (R. C. Gunning, ed.), Princeton Univ. Press, 1970, pp. 195-199"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The original inequality, for manifolds. Not read here; its argument is
+      cited through Lawler and Sokal's account (p. 577). The finite-space
+      level-set lemmas of README section 6.1(e) follow the classical argument
+      and are proved in this repository but not compared.
+  - title: "Bounds on the L^2 spectrum for Markov chains and Markov processes: a generalization of Cheeger's inequality"
+    authors: ["G. F. Lawler", "A. D. Sokal"]
+    id: "doi:10.1090/S0002-9947-1988-0930082-9"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 309 (1988) 557-580; Theorem 3.1, and the account of Cheeger's argument on p. 577"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cheeger's inequality for general reversible kernels (constant
+      kappa^2/2, not sharp), with the ratio normalised by the event's mass
+      alone, so that any centring works. Background for the level-set lemmas
+      proved here and not compared (README section 6.1(e)).
+  - title: "Markov Chains and Mixing Times, second edition"
+    authors: ["D. A. Levin", "Y. Peres"]
+    id: "doi:10.1090/mbk/107"
+    type: "book"
+    location: "Theorem 13.10 and its proof, p. 185"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The conductance ratio Q(A, A^c)/pi(A) and the inequality
+      Phi*^2 <= R(2 - R) in the proof of Theorem 13.10, which is the classical
+      step B3_ratio, proved here and not compared (README section 6.1(e)).
   - title: "HumanizeYM v3 (manuscript, directory manuscript/HumanizeYM_v3)"
     authors: ["contributors to hairer/humanise-yang-mills"]
     id: "github.com/hairer/humanise-yang-mills at commit 27b188bd677010487ccdb76e62cb8c9aa09434fe"
@@ -199,6 +236,24 @@ related_formalizations:
       form of it (README section 3). We read the statements only; the two
       formalizations are not compared at signature level. Not imported or
       used here.
+  - id: "https://github.com/anaxia-research/4Y-M"
+    relationship: "independent"
+    note: >-
+      The Lean formalization of the successor preprint above, at commit
+      47372808 (25 November 2026). Its README states that it formalizes the
+      paper's finite, algebraic and numerical parts. We read its README and
+      statement list only; by name and description that list overlaps none
+      of the sixteen compared statements (README section 7). Not imported or
+      used here.
+  - id: "https://github.com/lluiseriksson/THE-ERIKSSON-PROGRAMME"
+    relationship: "independent"
+    note: >-
+      L. Eriksson's programme, read at commit b65b2cb5 (4 December 2026): Lean
+      statements of strong-coupling area laws and clustering for SU(N) Wilson
+      theory on finite lattices, with standalone repositories of
+      strong-coupling and renormalization-group bounds. We read its README and
+      frontier dossier only and built nothing (README section 7). Its
+      results are not compared with ours. Not imported or used here.
 
 status:
   scope: >-
@@ -206,7 +261,9 @@ status:
     trial word moments; (2)-(3) relative shell losses, infinite and finite
     windows; (4)-(5) restarted budgets; (6)-(7) two-collar budgets; (8)
     future-only full-separation budgets; (9) the two-collar counterexample,
-    exact arithmetic (its decay bound for every noise level d >= 0);
+    exact arithmetic (its decay bound for every noise level d >= 0; its v j
+    are the zero-noise values and Var F increases with d, so the cases
+    d > 0 follow from d = 0);
     (10)-(12) its Hilbert-space model at d = 0; (13) the retention bound in
     operator-norm form; (14) the collar-move chain on finite spaces;
     (15)-(16) the two-collar inequality and geometric decay from a
@@ -279,7 +336,9 @@ fidelity:
     statements 3, 5, 7 and 8 each word has one bound on the initial size
     (and, in 8, one coefficient C) that serves every window. (c) THE
     COUNTEREXAMPLE. Statement 9 is exact arithmetic on the coefficients, and its
-    decay bound v j <= (1/4)^j Var F is proved for every noise level d >= 0.
+    decay bound v j <= (1/4)^j Var F is proved for every noise level d >= 0;
+    since its v j are the zero-noise values and Var F increases with d, the
+    cases d > 0 follow from d = 0.
     That v j is the future-only predictor variance (10-12) is proved at
     d = 0 only. That Gaussian conditional
     expectation is orthogonal projection onto the closed linear span, and
@@ -298,13 +357,21 @@ fidelity:
     lemmas and four auxiliary lemmas of CollarReduction, the two
     fixed-buffer lemmas of BufferInterlacing, and the three
     conditional-variance facts and three classical level-set lemmas of
-    FiniteThreshold are proved but not compared (README section 10).
+    FiniteThreshold are proved but not compared (README section 10). So are
+    four further conclusions of FiniteThreshold.B4_two_collar, from which
+    statement 15 takes its three: the decrease of the v j, the
+    total-variance identity, the level-set bound's instance for each
+    predictor, and 0 <= v 0.
 
 review:
-  status: "unreviewed"
+  status: "self-assessed"
   reviewers: []
   notes: >-
-    Self-assessed by the author. BUILD.txt records the exact technical
+    Self-assessed by the author. The written proofs and arguments cited in
+    the README were re-checked step by step in AI-assisted (Claude) sessions
+    under the author's direction (README section 11); that is the author's
+    own checking, not a distinct review of this formalization. BUILD.txt
+    records the exact technical
     verification performed. No independent human peer review or endorsement
     is implied.
 
@@ -385,7 +452,7 @@ alignment:
       lean: "YMCollarReduction.B4_two_collar"
       module: "Solution"
       status: "proved"
-      note: "t = (sqrt(9 - 4 eta) - 1)/2 < 1."
+      note: "With eta = 1 - sqrt(1 - kappa^2) and t = (sqrt(9 - 4 eta) - 1)/2: 0 < eta <= 1, (sqrt 5 - 1)/2 <= t < 1, and v (j+1) + v (j+2) <= (t + t^2) v j."
     - source: "this work: geometric decay on every window (finite spaces)"
       lean: "YMCollarReduction.B4_geometric"
       module: "Solution"

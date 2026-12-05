@@ -20,6 +20,12 @@ Author: Stephanie Alexander
    plaquette's reflected copy the β^20 coefficient lies in `[0, 10^(−63,219)]`. β^22 is the first order no centre
    twist excludes, and whether it is nonzero is open.
 
+**Who this is for.** Those working toward a mass gap for lattice Yang–Mills theory: readers of the construction
+of the HumanizeYM manuscript (§2), for whose law the reduction is written, and the authors of the parallel work of
+§7. They get a criterion checked by the Lean kernel (collar decay implies `‖T‖ < 1` for the transfer, §3) and a
+gapped model (§9) in which one natural, stronger form of its hypothesis, the all-reading two-collar form (§5),
+fails: a gap does not imply that form.
+
 Every item below carries one of seven labels. §8 uses its own short labels, defined at its start.
 
 | Label | Meaning |
@@ -251,7 +257,9 @@ measured by `p_A = Pr(A | H)` and the ratio `E[p_A(1 − p_A)]/Pr A`.
   statement 6. Proved in `FiniteThreshold.lean` but not compared, because they are the classical
   argument of (e) (§10): the energy floor with `η = 1 − √(1 − κ²)`, for any centring `m`
   (`B4_energy_floor`, through which statements 15–16 are proved); its ratio form (`B3_ratio`); and the
-  `√(ε(2 − ε))` branch of (a) (`threshold_exists`).
+  `√(ε(2 − ε))` branch of (a) (`threshold_exists`). The other steps of (e)'s nested-predictor
+  argument, namely the energy floor's instance for each predictor, the total-variance identity and
+  `v_{j+1} ≤ v_j`, are proved there too and not compared (§10).
 
   Not formalized: the constant `2/√3` and its optimality, the `3/4`, `J`, the continuous case,
   and the application to the stopped law.
@@ -286,11 +294,12 @@ measured by `p_A = Pr(A | H)` and the ratio `E[p_A(1 − p_A)]/Pr A`.
     Theorem 3.1 (constant `κ²/2`), and, with the sharp constant, Chen and Wang, Theorem 1.1.
   - **What is added: nested conditional predictors (statements 15–16).** Take `Y = M_j = E[F | G_j]`
     and `H = G_{j+2}`. Along the refining chain the predictors are orthogonal projections, so
-    `W(M_j) = E Var(M_j | G_{j+2}) = v_j − v_{j+2}` (`chain_pythagoras`; a conjunct of statement 15).
+    `W(M_j) = E Var(M_j | G_{j+2}) = v_j − v_{j+2}` (`chain_pythagoras`; proved, not compared, §10).
     With `F` centred, `Σ p (Y − m)² ≥ v_j` for every `m`. So the classical energy floor becomes the
-    two-collar contraction `v_{j+2} ≤ (1 − η) v_j`. Together with `v_{j+1} ≤ v_j` it gives
+    two-collar contraction `v_{j+2} ≤ (1 − η) v_j` (with the total-variance identity; both proved, not
+    compared, §10). Together with `v_{j+1} ≤ v_j` (likewise) it gives
     `v_{j+1} + v_{j+2} ≤ (2 − η) v_j = (t + t²) v_j`, with `t = (√(9 − 4η) − 1)/2 < 1`: statement 15.
-    These are the hypotheses of statement 6, which the reduction consumes (statements 6–7); statement
+    With `v_{j+1} ≤ v_j` and `0 ≤ v_0` these are the hypotheses of statement 6, which the reduction consumes (statements 6–7); statement
     16 is the resulting geometric decay. We did not find this step in the sources cited here. The
     finite-space formalization is also this entry's; the pinned Mathlib has no Cheeger inequality.
   - **Sources.** J. Cheeger, "A lower bound for the smallest eigenvalue of the Laplacian", in
@@ -367,13 +376,16 @@ Let `G` be the manuscript's good-field event and `C ⊇ H` the frozen data. Defi
 
 **The finite-space statements in Lean.** All are on a finite type `Ω` with nonnegative,
 unnormalised weights `p`, conditioning on the fibres of maps ("frozen data"). `W p c Y = E Var(Y | c)`.
+Statement 14 contains two standard facts as special cases: with `C = c_j` it gives `v_{j+2} ≤ v_j`, and
+with `C = c_{j+2}` the inequality half of the total-variance identity. What it adds is frozen data `C`
+finer than `c_{j+2}` and the good event `G`.
 The three standard facts of (b), the minimiser, the exact `2W` and the `4W` bound, are proved there
 and not compared (§10).
 
 | # | Lean name | Statement (informal; the Lean statement is authoritative) |
 |---|---|---|
 | 14 | `A4_collar` | On a refining chain `c_j`, with `Y_j = E[F | c_j]` and `v_j = E Y_j²`: for frozen data `C` finer than `c_{j+2}` and any event `G`, `W(p·1_G, C, Y_j) ≤ W(p, C, Y_j) ≤ v_j − v_{j+2}`. |
-| 15 | `B4_two_collar` | On a refining chain `c_j` with centred `F`: if at every `j` each tail-side threshold of `Y_j` about `m_j` of positive mass has ratio `W p c_{j+2} (1_A) / Pr p A ≥ κ > 0`, then, with `η = 1 − √(1 − κ²)` and `t = (√(9 − 4η) − 1)/2`: `0 < η ≤ 1`, `(√5 − 1)/2 ≤ t < 1`, `v_{j+1} ≤ v_j`, `v_{j+2} = v_j − E Var(Y_j | c_{j+2})`, `η v_j ≤ E Var(Y_j | c_{j+2})`, `v_{j+1} + v_{j+2} ≤ (t + t²) v_j`, and `0 ≤ v_0`. |
+| 15 | `B4_two_collar` | On a refining chain `c_j` with centred `F`: if at every `j` each tail-side threshold of `Y_j` about `m_j` of positive mass has ratio `W p c_{j+2} (1_A) / Pr p A ≥ κ > 0`, then, with `η = 1 − √(1 − κ²)` and `t = (√(9 − 4η) − 1)/2`: `0 < η ≤ 1`, `(√5 − 1)/2 ≤ t < 1`, and `v_{j+1} + v_{j+2} ≤ (t + t²) v_j` for every `j`. Its steps, `v_{j+1} ≤ v_j`, `v_{j+2} = v_j − E Var(Y_j | c_{j+2})` and `η v_j ≤ E Var(Y_j | c_{j+2})`, are proved but not compared (§10). |
 | 16 | `B4_geometric` | Under the same hypotheses, `v_N ≤ t^N · (v_0 / t)` for every `N`. |
 
 ### 6.3 A nonabelian witness (written proof (A); the orientation average re-derived by hand)
@@ -729,7 +741,8 @@ These fourteen lemmas are not compared. The eight of `BufferInterlacing.lean` an
 were drafted in Lean by Astra, and the six of `FiniteThreshold.lean` by Claude (§11). Eight of them are
 standard facts that the compared set left out because their claims are prior work: the two
 log-convex lemmas, the three classical level-set lemmas (§6.1(e)) and the three conditional-variance
-facts.
+facts. Four further conclusions of `FiniteThreshold.B4_two_collar`, the fuller theorem behind statement
+15, are also not compared (first item below).
 
 - `FiniteThreshold.lean` proves the classical level-set (Cheeger) lemmas of §6.1(e); statements 15–16
   are proved through the second. `B3_ratio`: for `u ≥ 0` with `Σ p u² > 0`, every lower bound `κ` of
@@ -737,7 +750,11 @@ facts.
   `r = W p h u / Σ p u²`. `B4_energy_floor`: if every tail-side threshold about `m` of positive mass
   has ratio `≥ κ > 0`, then `(1 − √(1 − κ²)) Σ p (Y − m)² ≤ W p h Y`. `threshold_exists`: if
   `W p h Y ≤ ε Σ p (Y − m)²` with `ε ≤ 1` and `Σ p (Y − m)² > 0`, some tail-side threshold of positive
-  mass has ratio at most `√(ε(2 − ε))`.
+  mass has ratio at most `√(ε(2 − ε))`. Statement 15 takes its three conclusions from a fuller theorem
+  there, `FiniteThreshold.B4_two_collar`, through which statement 16 is also proved. Its other four
+  conclusions are not compared: `v_{j+1} ≤ v_j`, `v_{j+2} = v_j − W p c_{j+2} Y_j` (`chain_pythagoras`),
+  the bound `η v_j ≤ W p c_{j+2} Y_j`, from `B4_energy_floor`'s instance for each predictor and the
+  centring of `F`, and `0 ≤ v_0`.
 - `FiniteThreshold.lean` also proves three standard facts about conditional variance on finite spaces
   (§6.2(b)). `A1_W_isLeast`: `W p c Y` is the least value of `Σ p (Y − b ∘ c)²` over all `b`, attained
   at the conditional mean. `A2_heatBath`: the same-cell independent redraw displaces `Y` by exactly
