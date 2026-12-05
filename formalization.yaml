@@ -42,7 +42,7 @@ classification:
 sources:
   - title: "Yang-Mills mass gap: a Lean-checked reduction to collar decay, and the open estimate"
     authors: ["Stephanie Alexander"]
-    type: "original-proof"
+    type: "other"
     location: "README.md sections 3, 6.1-6.2 and 9; Challenge.lean and Solution.lean"
     relationship: "other"
     author_endorsement: "participated"
@@ -71,6 +71,63 @@ sources:
       section 3). The
       construction the reduction is written for, and the parallel work below,
       are others'.
+  - title: "Probability: Theory and Examples, fifth edition"
+    authors: ["Rick Durrett"]
+    id: "https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf"
+    type: "book"
+    location: "Theorem 4.1.15, p. 213 of the author's Version 5 (11 January 2019)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Statement 16 is the finite-space, unnormalised-weight version of the
+      classical least-squares characterization of conditional expectation.
+      The Lean proof was developed independently; this citation identifies
+      the prior mathematical result, not a source used to draft that proof.
+  - title: "Classical log-convex sequence and conditional-variance facts"
+    type: "folklore"
+    location: "Compared statements 1-2 and 17-18; README sections 3 and 6.2"
+    relationship: "independently-proves"
+    note: >-
+      Statements 1-2 independently prove the elementary sharpening of an
+      eventual geometric bound for a nonnegative log-convex sequence and
+      its passage to pointwise limits. Statement 17 is the conditional
+      independent-copy identity giving twice the conditional variance;
+      statement 18 is the same-cell coupling bound giving at most four
+      times that variance, by centring and the quadratic triangle bound.
+      These are standard supporting facts, not claims of mathematical
+      novelty or priority. No particular historical origin is asserted.
+  - title: "Spectral Graph Theory"
+    authors: ["F. R. K. Chung"]
+    id: "doi:10.1090/cbms/092"
+    type: "book"
+    location: "Chapter 2, Theorem 2.3 and its proof; revised chapter at https://fanchung.ucsd.edu/research/cb/ch2.pdf"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Statements 20-21 apply the classical sharp level-set (Cheeger) energy
+      bound to nested conditional predictors, identify the energy with the
+      two-collar variance loss, and obtain geometric decay through statement
+      8. README section 6.1(e) gives the translation and attribution. The
+      classical intermediate lemmas B3_ratio, B4_energy_floor and
+      threshold_exists are proved here but are not compared. This is a
+      mathematical adaptation; the present Lean proof was developed
+      independently before this source comparison.
+  - title: "Cheeger's inequalities for general symmetric forms and existence criteria for spectral gap"
+    authors: ["M.-F. Chen", "F.-Y. Wang"]
+    id: "doi:10.1214/aop/1019160118; arXiv:math/9804150v1"
+    type: "paper"
+    location: "Equations (1.12) and (2.4), with the proofs of Theorems 1.1-1.2; arXiv version numbering"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      The sharp energy bound and its coarea/Cauchy-Schwarz proof are prior
+      work. Statements 20-21 use that bound for the reversible same-cell
+      redraw kernel and then for nested conditional predictors, as explained
+      in README section 6.1(e). The classical intermediate lemmas are not
+      compared; the nested-predictor application and its use in the collar
+      reduction are the present development. The source comparison does not
+      claim that this paper was used to draft the independently developed
+      Lean proof.
   - title: "HumanizeYM v3 (manuscript, directory manuscript/HumanizeYM_v3)"
     authors: ["contributors to hairer/humanise-yang-mills"]
     id: "github.com/hairer/humanise-yang-mills at commit 27b188bd677010487ccdb76e62cb8c9aa09434fe"

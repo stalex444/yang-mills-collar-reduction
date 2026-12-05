@@ -1,5 +1,7 @@
 BUILD RECORD — Yang–Mills mass gap: a reduction of the transfer gap to collar decay
-Generated 2026-11-29; updated 2026-12-05 for this source snapshot. On 2026-12-04 the dense-set step
+Generated 2026-11-29; technical verification updated 2026-12-05 for the source snapshot
+0b8fb0badab35e35f71fa2aca1c5bcb080339654. The later provenance-only revision is recorded below.
+On 2026-12-04 the dense-set step
 (dense_even_moment_gap, dense_even_autocorrelation_gap) was removed from the compared set, where it
 had been statements 1-2; it is still proved in CollarReduction (README section 3). The remaining
 statements were renumbered 1-26 and no statement changed. On 2026-12-05 the fixed-buffer pair
@@ -95,12 +97,29 @@ AXIOM AUDIT — #print axioms (2026-12-05)
   in TwoCollarCounterexample; twenty-two in FiniteThreshold, including the three removed classical
   lemmas): each [propext, Classical.choice, Quot.sound].
 
-METADATA CHECKS (2026-12-05)
+METADATA CHECKS (2026-12-05, before the provenance-only revision)
   formalization.yaml parses; its alignment lists the twenty-one comparator.json declarations in
   order. The registry's provenance contract (PalomarSubmission scripts/submission_contract.py at
   14aa8d6b3c2f14a8540605e37144560b9a00e7e7, normalized_provenance) derives result_origin
   "original". A local provenance and count checker, run against this folder: clean.
   Challenge.lean imports Mathlib only; its twenty-one proof placeholders are the only ones.
+
+PROVENANCE-ONLY REVISION (after 0b8fb0badab35e35f71fa2aca1c5bcb080339654)
+  Only formalization.yaml and this record change. The development source is now type other;
+  Durrett's conditional-expectation theorem and the precisely identified folklore facts have
+  relationship independently-proves, and Chung and Chen-Wang have relationship adapts for
+  the classical Cheeger bound used by compared statements 20-21. The source notes distinguish
+  the independently developed Lean proofs from the later literature comparison.
+  Local validation with PalomarSubmission scripts/submission_contract.py at
+  14aa8d6b3c2f14a8540605e37144560b9a00e7e7:
+    load_formalization_metadata -- PASS;
+    normalized_provenance -- result_origin source-based;
+    Comparator/alignment check -- the same twenty-one names in the same order;
+    metadata outside sources -- unchanged.
+  No Lean statement, proof, definition, Comparator configuration, README, toolchain or
+  dependency pin is changed. Lean, Comparator and NanoDa were not rerun for this metadata-only
+  revision. The earlier technical verification above and below applies to the unchanged
+  formal sources; it is not a new registry verification or editorial decision.
 
 INDEPENDENT CHECKER SCOPE
   Comparator was run locally on 2026-12-05 (lake comparator --inadvisably-no-sandbox, with
@@ -121,7 +140,7 @@ FILES (sha256  lines  name) — BUILD.txt excluded to avoid self-reference
   a901ec9b8cd8c92af9a89844661367c087a4416c07e8c04fd3cb00878dd6b81c     363  Solution.lean
   ee4a214a5a9c48b35b3454d420b700206cf42d363cf1fb99c9c3e8cc917a4298     656  TwoCollarCounterexample.lean
   eaf9a7d048ee6898220691500364680224261bae0fa4c208e2d6d60b9e89e6ad      33  comparator.json
-  95462c3a5dd99d9b45b16d77213214d54762836c7c8896dab90d47e44c3c9e89     364  formalization.yaml
+  18362ca3fd6974b85060d91825675b804a6dcfb64a7c5f0c45559bc67197f0d6     421  formalization.yaml
   dacffa614b1b8452b5e632a5cb218b4c78f5a877d66c2ece5bb816ecd947ef95     116  lake-manifest.json
   254d22aa112938ecd61139d5c731015a5abce7c0683fc608daf6531a9851eccc      25  lakefile.toml
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a       1  lean-toolchain
