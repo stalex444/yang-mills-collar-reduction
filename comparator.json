@@ -12,8 +12,6 @@
   "YMCollarReduction.finite_two_collar_geometric",
   "YMCollarReduction.norm_le_of_cofinal_two_collar_budgets",
   "YMCollarReduction.norm_le_of_cofinal_full_future_budgets",
-  "YMCollarReduction.fixed_buffer_interlacing",
-  "YMCollarReduction.dense_buffer_ratio_floor",
   "YMCollarReduction.two_collar_counterexample",
   "YMCollarReduction.inner_O_O",
   "YMCollarReduction.predictor_variance",
@@ -23,11 +21,8 @@
   "YMCollarReduction.A2_heatBath",
   "YMCollarReduction.A3_coupling_le",
   "YMCollarReduction.A4_collar",
-  "YMCollarReduction.B3_ratio",
-  "YMCollarReduction.B4_energy_floor",
   "YMCollarReduction.B4_two_collar",
-  "YMCollarReduction.B4_geometric",
-  "YMCollarReduction.threshold_exists"
+  "YMCollarReduction.B4_geometric"
  ],
  "permitted_axioms": [
   "propext",

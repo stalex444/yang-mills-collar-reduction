@@ -1,31 +1,38 @@
 BUILD RECORD — Yang–Mills mass gap: a reduction of the transfer gap to collar decay
-Generated 2026-11-29; updated 2026-12-04 for this source snapshot. On 2026-12-04 the dense-set step
+Generated 2026-11-29; updated 2026-12-05 for this source snapshot. On 2026-12-04 the dense-set step
 (dense_even_moment_gap, dense_even_autocorrelation_gap) was removed from the compared set, where it
 had been statements 1-2; it is still proved in CollarReduction (README section 3). The remaining
-statements were renumbered 1-26 and no statement changed.
+statements were renumbered 1-26 and no statement changed. On 2026-12-05 the fixed-buffer pair
+(fixed_buffer_interlacing, dense_buffer_ratio_floor) was removed from the compared set, where it had
+been statements 11-12; it is still proved in BufferInterlacing (README section 10). The same day the
+three classical level-set (Cheeger) lemmas (B3_ratio, B4_energy_floor, threshold_exists) were removed
+from the compared set, where they had been statements 22, 23 and 26; they are still proved in
+FiniteThreshold (README sections 6.1(e) and 10). The remaining statements were renumbered 1-21 and no
+statement changed.
 
 SCOPE
-  Twenty-six compared theorems (namespace YMCollarReduction), listed in comparator.json and in
+  Twenty-one compared theorems (namespace YMCollarReduction), listed in comparator.json and in
   formalization.yaml alignment, in the same order. Twenty-three definitions are carried
-  identically in Challenge and Solution: twelve for statements 13-17 (b, v, lam, coef, modeVar,
+  identically in Challenge and Solution: twelve for statements 11-15 (b, v, lam, coef, modeVar,
   noiseVar, cov, varF, X, O, Fread, Kfut), each definitionally equal to its counterpart in
   TwoCollarCounterexample (Solution carries private rfl bridges for b, v, varF, cov, X, O, Fread
   and Kfut), and eleven for statements
-  18-26 (cellMass, condMean, W, Refines, thr, thrLo, Pr, etaOf, tOf, Yc, vc), each with the same
+  16-21 (cellMass, condMean, W, Refines, thr, thrLo, Pr, etaOf, tOf, Yc, vc), each with the same
   body as its counterpart in FiniteThreshold.
 
 TOOLCHAIN
   lean-toolchain: leanprover/lean4:v4.35.0-rc2
   Lean 4.35.0-rc2, commit 11acb17ec6b07a8f9e9173e6845197929540936b. The 2026-11-29 build ran on
-  x86_64-unknown-linux-gnu; the 2026-12-04 build, identity check, axiom audit and Comparator run
-  ran on arm64-apple-darwin24.6.0 (macOS).
+  x86_64-unknown-linux-gnu; the 2026-12-04 and 2026-12-05 builds, identity checks, axiom audits and
+  Comparator runs ran on arm64-apple-darwin24.6.0 (macOS).
   Mathlib: 065356127b1dc0016f66b7283ce0ce2c4055aa55 (git-form require in lakefile.toml;
   lake-manifest.json pins the Mathlib dependency set at that commit).
   Dependencies were taken from a local checkout of exactly the manifest revisions with the
   matching upstream Mathlib cache. On 2026-11-29 the project's own modules were compiled from
   scratch (the project build directory was deleted before the final build). On 2026-12-04 they
   were compiled in a newly created package folder, and Challenge and Solution were recompiled
-  after the renumbering.
+  after the renumbering. On 2026-12-05 Challenge and Solution were recompiled in that folder after
+  the later removals; the proof modules were not changed.
 
 PORT
   The four proof modules were first developed against Lean 4.31.0 / Mathlib fabf563a. Porting to
@@ -38,26 +45,30 @@ PORT
   dif_pos -> dite_eq_left (4). No statement changed, and no other proof line changed. The four
   proof modules are unchanged since 2026-11-29.
 
-COMMANDS AND RESULTS (2026-12-04)
+COMMANDS AND RESULTS (2026-12-05)
   lake build — PASS (8942 jobs)
-  The only warnings in the full build are the twenty-six Challenge `declaration uses 'sorry'`
+  The only warnings in the full build are the twenty-one Challenge `declaration uses 'sorry'`
   placeholders. No warning in CollarReduction, BufferInterlacing, TwoCollarCounterexample,
   FiniteThreshold or Solution. No sorry, admit, native_decide, custom axiom, implemented_by or
   extern in those five files.
 
-ELABORATED STATEMENT IDENTITY (2026-12-04)
+ELABORATED STATEMENT IDENTITY (2026-12-05)
   Two temporary files imported Challenge and Solution respectively and printed
-  (name, levelParams, reprStr of the type) for the twenty-six compared constants, and also
+  (name, levelParams, reprStr of the type) for the twenty-one compared constants, and also
   reprStr of the value for the twenty-three definitions, after replacing every binder name by
   one fixed name.
-  PASS: 49/49 constants identical (types, and values of the twenty-three definitions).
-  Output size: 12352623 bytes each.
-  Output SHA256: 44477e36d1ceda505f2edd50e6ca51fe2abc6d505f63fb3f452cee2e043790bd
+  PASS: 44/44 constants identical (types, and values of the twenty-three definitions).
+  Output size: 4397523 bytes each.
+  Output SHA256: 54effff66e572d6e75a6ada75e5bfacf0285a13556434f6b3341c305915934ee
+  Each of the 44 records is byte-identical to its record in the 2026-12-04 output (49/49
+  constants, 12352623 bytes, SHA256
+  44477e36d1ceda505f2edd50e6ca51fe2abc6d505f63fb3f452cee2e043790bd), which also held the five
+  removed statements.
   (On 2026-11-29, with the dense-set step still compared, the same check passed on 51/51
   constants; there, without erasing binder names, the outputs differed only in the module name
   inside the hygienic names of anonymous instance binders.)
 
-AXIOM AUDIT — #print axioms (2026-12-04)
+AXIOM AUDIT — #print axioms (2026-12-05)
   YMCollarReduction.logConvex_geometric_bound: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.logConvex_geometric_limit: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.norm_le_of_cofinal_trial_word_moments: [propext, Classical.choice, Quot.sound]
@@ -68,8 +79,6 @@ AXIOM AUDIT — #print axioms (2026-12-04)
   YMCollarReduction.finite_two_collar_geometric: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.norm_le_of_cofinal_two_collar_budgets: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.norm_le_of_cofinal_full_future_budgets: [propext, Classical.choice, Quot.sound]
-  YMCollarReduction.fixed_buffer_interlacing: [propext, Classical.choice, Quot.sound]
-  YMCollarReduction.dense_buffer_ratio_floor: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.two_collar_counterexample: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.inner_O_O: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.predictor_variance: [propext, Classical.choice, Quot.sound]
@@ -79,26 +88,24 @@ AXIOM AUDIT — #print axioms (2026-12-04)
   YMCollarReduction.A2_heatBath: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.A3_coupling_le: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.A4_collar: [propext, Classical.choice, Quot.sound]
-  YMCollarReduction.B3_ratio: [propext, Classical.choice, Quot.sound]
-  YMCollarReduction.B4_energy_floor: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.B4_two_collar: [propext, Classical.choice, Quot.sound]
   YMCollarReduction.B4_geometric: [propext, Classical.choice, Quot.sound]
-  YMCollarReduction.threshold_exists: [propext, Classical.choice, Quot.sound]
   Module theorems printed by the build (48: sixteen in CollarReduction, including the dense-set
-  step, three in BufferInterlacing, seven in TwoCollarCounterexample, twenty-two in
-  FiniteThreshold): each [propext, Classical.choice, Quot.sound].
+  step; three in BufferInterlacing, the two removed fixed-buffer statements and their helper; seven
+  in TwoCollarCounterexample; twenty-two in FiniteThreshold, including the three removed classical
+  lemmas): each [propext, Classical.choice, Quot.sound].
 
-METADATA CHECKS (2026-12-04)
-  formalization.yaml parses; its alignment lists the twenty-six comparator.json declarations in
+METADATA CHECKS (2026-12-05)
+  formalization.yaml parses; its alignment lists the twenty-one comparator.json declarations in
   order. The registry's provenance contract (PalomarSubmission scripts/submission_contract.py at
   14aa8d6b3c2f14a8540605e37144560b9a00e7e7, normalized_provenance) derives result_origin
   "original". A local provenance and count checker, run against this folder: clean.
-  Challenge.lean imports Mathlib only; its twenty-six proof placeholders are the only ones.
+  Challenge.lean imports Mathlib only; its twenty-one proof placeholders are the only ones.
 
 INDEPENDENT CHECKER SCOPE
-  Comparator was run locally on 2026-12-04 (lake comparator --inadvisably-no-sandbox, with
+  Comparator was run locally on 2026-12-05 (lake comparator --inadvisably-no-sandbox, with
   comparator.json; enable_nanoda true; permitted axioms propext, Quot.sound, Classical.choice):
-  the NanoDa kernel and the Lean default kernel both accept the solution for the twenty-six
+  the NanoDa kernel and the Lean default kernel both accept the solution for the twenty-one
   compared declarations. This build record does not claim any registry decision, registration,
   or endorsement.
 
@@ -106,15 +113,15 @@ FILES (sha256  lines  name) — BUILD.txt excluded to avoid self-reference
   dbb0fd9c77ca5b0b15dbfb0529b65cb1ebcebe382a9e22fde5b7be4819160d45      26  .github/workflows/palomar-preflight.yml
   b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e       1  .gitignore
   3d0567346453b618cfc238bc975af6851cf522cdff1f8347f142102253be7dcd     118  BufferInterlacing.lean
-  cf1a6fc524fead2151577673ee5eae87c44fc816bfb8e1d086ef8b133e4125a6     461  Challenge.lean
+  2e42276241c50cdad34487d74c5a07f5f1194af98610bfdb8d0f00424ac15ff4     402  Challenge.lean
   de578dc3368f221f8d2ce9e8c1dbd7d801cb9b963569e72c6ab030e393548ce2     677  CollarReduction.lean
   3db265b14fa56919a448095b774ef386d15db8ad8a69c4814d8ff7a59de78831    1055  FiniteThreshold.lean
   d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb      21  LICENSE
-  6e01189970171d6bc20c6834f131e3c7533b0ade83b3e80956365120a97612f8     777  README.md
-  83144a8dd3d8bd2277d1473ac4be6141b2d1520a1629d2d9196a22b01996576b     417  Solution.lean
+  415e5342efe7bbc78a06ec52bb6d7922d312018b3499fdbd22400b038f1f6efa     837  README.md
+  a901ec9b8cd8c92af9a89844661367c087a4416c07e8c04fd3cb00878dd6b81c     363  Solution.lean
   ee4a214a5a9c48b35b3454d420b700206cf42d363cf1fb99c9c3e8cc917a4298     656  TwoCollarCounterexample.lean
-  e9d291b4f9d5cf82306f20ed15555a62a4ff1fdb481db1d7144efde1ee4f4543      38  comparator.json
-  0df7f6e0e53defe08ad5f43dcfeaa515d0a2fadb8205b274db2501f6ac238980     383  formalization.yaml
+  eaf9a7d048ee6898220691500364680224261bae0fa4c208e2d6d60b9e89e6ad      33  comparator.json
+  95462c3a5dd99d9b45b16d77213214d54762836c7c8896dab90d47e44c3c9e89     364  formalization.yaml
   dacffa614b1b8452b5e632a5cb218b4c78f5a877d66c2ece5bb816ecd947ef95     116  lake-manifest.json
   254d22aa112938ecd61139d5c731015a5abce7c0683fc608daf6531a9851eccc      25  lakefile.toml
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a       1  lean-toolchain

@@ -16,9 +16,9 @@ span is dense, and, along a filter `l` of trial levels `i`, numbers `b w i n` co
 correlations `Re ⟪w, T^(2n) w⟫`. The conclusion is `‖T‖ ≤ q` (and `‖T‖ < 1` where stated).
 These six are proved through a dense-set step that is not compared here (README §3).
 
-## The compared statements (twenty-six)
+## The compared statements (twenty-one)
 
-This file compares exactly these twenty-six statements.
+This file compares exactly these twenty-one statements.
 
 1. `logConvex_geometric_bound` — an eventual geometric bound on a nonnegative log-convex sequence
    gives the sharp bound `b n ≤ b 0 · qⁿ` for all `n`.
@@ -39,42 +39,35 @@ This file compares exactly these twenty-six statements.
    trial windows gives `‖T‖ ≤ √t < 1`.
 10. `norm_le_of_cofinal_full_future_budgets` — future-only predictors at the full separation:
     a moment bound `C √(v (2n))` and a restarted budget through `2n` give `‖T‖ ≤ √(B/(1+B))`.
-11. `fixed_buffer_interlacing` — a rank-one boundary subtraction from a self-adjoint `A` with
-    eigenvalues `1` and `s` annihilates `u` and keeps a witness `y ⊥ u` with Rayleigh quotient
-    at least `s`.
-12. `dense_buffer_ratio_floor` — every uniform normalized quadratic bound tested on a set dense in
-    `u^⊥` is then at least `s / d`.
-13. `two_collar_counterexample` — for the numbers `v j = Σ_{n ≥ j} b n²` (the future-only
-    predictor variances of the model, by statement 15 at `d = 0`): `b₁ = b₂ = 0`,
+11. `two_collar_counterexample` — for the numbers `v j = Σ_{n ≥ j} b n²` (the future-only
+    predictor variances of the model, by statement 13 at `d = 0`): `b₁ = b₂ = 0`,
     `v₁ = v₂ = v₃ = 331/157080`,
     no `t ∈ (0,1)` satisfies `v₂ + v₃ ≤ (t + t²) v₁`, and `v j ≤ (1/4)^j Var F` for every noise
     level `d ≥ 0`.
-14. `inner_O_O` — the moving-average model built from orthonormal innovations has the
+12. `inner_O_O` — the moving-average model built from orthonormal innovations has the
     three-mode autocovariance `cov 0 h`.
-15. `predictor_variance` — the orthogonal projection of the reading onto the closed span of the
+13. `predictor_variance` — the orthogonal projection of the reading onto the closed span of the
     future observations has squared norm `v j`.
-16. `norm_F_sq` — `‖F‖² = Var F` in that model (`d = 0`).
-17. `retention_bound` — operator-norm form of the retention bound `‖P_K F‖² ≤ q^(2j) ‖F‖²`.
+14. `norm_F_sq` — `‖F‖² = Var F` in that model (`d = 0`).
+15. `retention_bound` — operator-norm form of the retention bound `‖P_K F‖² ≤ q^(2j) ‖F‖²`.
 
-Statements 18–26 are on a finite type `Ω` with nonnegative weights `p` (no normalisation) and
+Statements 16–21 are on a finite type `Ω` with nonnegative weights `p` (no normalisation) and
 maps `c : Ω → ι` ("frozen data"), whose fibres are the conditioning cells; `W p c Y` is
-`E Var(Y | c)` and `Pr p A = Σ p A`.
+`E Var(Y | c)` and `Pr p A = Σ p A`. Statements 20–21 rest on the classical level-set (Cheeger)
+bound, which is proved in the proof modules and not compared (README §6.1(e)).
 
-18. `A1_W_isLeast` — `W p c Y` is the least squared error `Σ p (Y − b ∘ c)²` over all `b`.
-19. `A2_heatBath` — the same-cell independent redraw displaces `Y` by exactly `2 W`.
-20. `A3_coupling_le` — every same-cell coupling with both marginals `p` displaces it by `≤ 4 W`.
-21. `A4_collar` — on a refining chain `c_j`, with `Y_j = E[F | c_j]` and `v_j = E Y_j²`, for
+16. `A1_W_isLeast` — `W p c Y` is the least squared error `Σ p (Y − b ∘ c)²` over all `b`.
+17. `A2_heatBath` — the same-cell independent redraw displaces `Y` by exactly `2 W`.
+18. `A3_coupling_le` — every same-cell coupling with both marginals `p` displaces it by `≤ 4 W`.
+19. `A4_collar` — on a refining chain `c_j`, with `Y_j = E[F | c_j]` and `v_j = E Y_j²`, for
     frozen data `C` finer than `c_{j+2}` and any event `G`: `W(p·1_G, C, Y_j) ≤ W(p, C, Y_j) ≤
     v_j − v_{j+2}`.
-22. `B3_ratio` — every lower bound `κ` of the level-set ratios `W p h (1_A) / Pr p A`,
-    `A = {u² ≥ a}`, satisfies `κ ≤ √(r (2 − r))`, `r = W p h u / Σ p u²`.
-23. `B4_energy_floor` — a floor `κ > 0` on all tail-side threshold ratios about `m` gives
-    `(1 − √(1 − κ²)) Σ p (Y − m)² ≤ W p h Y`.
-24. `B4_two_collar` — under that floor at every `j` on a refining chain with centred `F`:
-    `v_{j+1} + v_{j+2} ≤ (t + t²) v_j` with `t = (√(9 − 4η) − 1)/2 < 1`, `η = 1 − √(1 − κ²)`.
-25. `B4_geometric` — hence `v_N ≤ t^N · (v_0 / t)` for every `N`.
-26. `threshold_exists` — if `W p h Y ≤ ε Σ p (Y − m)²` with `ε ≤ 1`, some tail-side threshold
-    of positive mass has ratio `≤ √(ε (2 − ε))`.
+20. `B4_two_collar` — on a refining chain `c_j` with centred `F`, if at every `j` all tail-side
+    threshold ratios `W p c_{j+2} (1_A) / Pr p A` of `Y_j` about `m_j` (events `A` of positive
+    mass) are at least `κ > 0`, then `v_{j+2} = v_j − W p c_{j+2} Y_j`, `η v_j ≤ W p c_{j+2} Y_j`
+    and `v_{j+1} + v_{j+2} ≤ (t + t²) v_j`, with `η = 1 − √(1 − κ²)` and
+    `t = (√(9 − 4η) − 1)/2 < 1`.
+21. `B4_geometric` — hence `v_N ≤ t^N · (v_0 / t)` for every `N`.
 -/
 
 namespace YMCollarReduction
@@ -214,31 +207,7 @@ theorem norm_le_of_cofinal_full_future_budgets {𝕜 : Type*} [RCLike 𝕜] {H :
     ‖T‖ ≤ Real.sqrt (B/(1+B)) ∧ ‖T‖ < 1 := by
   sorry
 
-/-! ## Statements 11–12: fixed-buffer interlacing -/
-
-/-- **(11)** -/
-theorem fixed_buffer_interlacing {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] (A : H →L[ℝ] H) (hA : IsSelfAdjoint A)
-    (v₀ v₁ u : H) (h₀ : ‖v₀‖ = 1) (h₁ : ‖v₁‖ = 1) (hu : ‖u‖ = 1)
-    (horth : inner ℝ v₀ v₁ = 0) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
-    (hA₀ : A v₀ = v₀) (hA₁ : A v₁ = s • v₁)
-    (hd : 0 < inner ℝ u (A u)) (hd1 : inner ℝ u (A u) ≤ 1) :
-    let d := inner ℝ u (A u)
-    let S := A - d⁻¹ • InnerProductSpace.rankOne ℝ (A u) (A u)
-    S u = 0 ∧ (∃ y : H, y ≠ 0 ∧ inner ℝ u y = 0 ∧ s * ‖y‖^2 ≤ inner ℝ y (S y)) ∧
-      s / d ≤ ‖S‖ / d ∧ s ≤ s / d := by
-  sorry
-
-/-- **(12)** -/
-theorem dense_buffer_ratio_floor {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (S : H →L[ℝ] H) (u : H) {s d : ℝ} (hd : 0 < d)
-    (witness : ∃ y : H, y ≠ 0 ∧ inner ℝ u y = 0 ∧ s * ‖y‖^2 ≤ inner ℝ y (S y))
-    (D : Set H) (hD : ∀ y : H, inner ℝ u y = 0 → y ∈ closure D)
-    {C : ℝ} (hC : ∀ x ∈ D, inner ℝ x (S x) ≤ C * d * ‖x‖^2) :
-    s / d ≤ C := by
-  sorry
-
-/-! ## Statements 13–17: the two-collar counterexample -/
+/-! ## Statements 11–15: the two-collar counterexample -/
 
 /-- The innovation coefficients of the reading against the future innovations. -/
 noncomputable def b (n : ℕ) : ℝ := 3 * (1/6 : ℝ) ^ n - 3 * (1/3 : ℝ) ^ n + (1/2 : ℝ) ^ n
@@ -284,7 +253,7 @@ noncomputable abbrev Kfut {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 
     [CompleteSpace H] (e : ℤ → H) (j : ℤ) : Submodule ℝ H :=
   (Submodule.span ℝ (Set.range fun s : ℕ => O e (j + s))).topologicalClosure
 
-/-- **(13)** `b₁ = b₂ = 0`, the plateau `v₁ = v₂ = v₃ = 331/157080`, failure of the two-collar
+/-- **(11)** `b₁ = b₂ = 0`, the plateau `v₁ = v₂ = v₃ = 331/157080`, failure of the two-collar
 inequality for every `t ∈ (0,1)`, and the decay `v_j ≤ (1/4)^j Var F` for every `d ≥ 0`. -/
 theorem two_collar_counterexample :
     b 1 = 0 ∧ b 2 = 0 ∧
@@ -293,24 +262,24 @@ theorem two_collar_counterexample :
     (∀ d : ℝ, 0 ≤ d → ∀ j : ℕ, v j ≤ (1/4 : ℝ) ^ j * varF d) := by
   sorry
 
-/-- **(14)** The moving-average model has the three-mode autocovariance (at `d = 0`). -/
+/-- **(12)** The moving-average model has the three-mode autocovariance (at `d = 0`). -/
 theorem inner_O_O {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     {e : ℤ → H} (he : Orthonormal ℝ e) (t : ℤ) (h : ℕ) :
     ⟪O e t, O e (t + h)⟫_ℝ = cov 0 h := by
   sorry
 
-/-- **(15)** The future-only predictor of the reading has squared norm `v j`. -/
+/-- **(13)** The future-only predictor of the reading has squared norm `v j`. -/
 theorem predictor_variance {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] {e : ℤ → H} (he : Orthonormal ℝ e) (j : ℕ) :
     ‖(Kfut e j).starProjection (Fread e)‖ ^ 2 = v j := by
   sorry
 
-/-- **(16)** `‖F‖² = Var F` in the model (`d = 0`). -/
+/-- **(14)** `‖F‖² = Var F` in the model (`d = 0`). -/
 theorem norm_F_sq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     {e : ℤ → H} (he : Orthonormal ℝ e) : ‖Fread e‖ ^ 2 = varF 0 := by
   sorry
 
-/-- **(17)** Retention bound, operator-norm form. -/
+/-- **(15)** Retention bound, operator-norm form. -/
 theorem retention_bound {H L : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [NormedAddCommGroup L] [InnerProductSpace ℝ L]
     (K M M₀ : Submodule ℝ H) [K.HasOrthogonalProjection]
@@ -321,7 +290,7 @@ theorem retention_bound {H L : Type*} [NormedAddCommGroup H] [InnerProductSpace 
     ‖K.starProjection F‖ ^ 2 ≤ q ^ (2 * j) * ‖F‖ ^ 2 := by
   sorry
 
-/-! ## Statements 18–26: finite-space collar-move identities and the threshold lemma -/
+/-! ## Statements 16–21: finite-space collar-move identities and the two-collar inequality -/
 
 /-- Mass of the cell `i` of the map `c`. -/
 noncomputable def cellMass {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
@@ -369,21 +338,21 @@ noncomputable def vc {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
     (p : Ω → ℝ) (c : ℕ → Ω → ι) (F : Ω → ℝ) (j : ℕ) : ℝ :=
   ∑ ω, p ω * Yc p c F j ω ^ 2
 
-/-- **(18)** `W` is the least squared error over predictors that are functions of the frozen
+/-- **(16)** `W` is the least squared error over predictors that are functions of the frozen
 data. -/
 theorem A1_W_isLeast {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
     {c : Ω → ι} (hp : ∀ ω, 0 ≤ p ω) (Y : Ω → ℝ) :
     IsLeast (Set.range fun b : ι → ℝ => ∑ ω, p ω * (Y ω - b (c ω)) ^ 2) (W p c Y) := by
   sorry
 
-/-- **(19)** The same-cell heat bath displaces `Y` by exactly `2W`. -/
+/-- **(17)** The same-cell heat bath displaces `Y` by exactly `2W`. -/
 theorem A2_heatBath {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
     {c : Ω → ι} (hp : ∀ ω, 0 ≤ p ω) (Y : Ω → ℝ) :
     ∑ ω, ∑ ω', (if c ω = c ω' then p ω * p ω' / cellMass p c (c ω) else 0)
         * (Y ω - Y ω') ^ 2 = 2 * W p c Y := by
   sorry
 
-/-- **(20)** Every same-cell coupling with both marginals `p` displaces `Y` by at most `4W`. -/
+/-- **(18)** Every same-cell coupling with both marginals `p` displaces `Y` by at most `4W`. -/
 theorem A3_coupling_le {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
     {c : Ω → ι} (hp : ∀ ω, 0 ≤ p ω) (Y : Ω → ℝ) (π : Ω → Ω → ℝ)
     (hπ0 : ∀ ω ω', 0 ≤ π ω ω') (hsupp : ∀ ω ω', c ω ≠ c ω' → π ω ω' = 0)
@@ -391,7 +360,7 @@ theorem A3_coupling_le {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {
     ∑ ω, ∑ ω', π ω ω' * (Y ω - Y ω') ^ 2 ≤ 4 * W p c Y := by
   sorry
 
-/-- **(21)** The collar-move chain `W_g ≤ E Var(Y_j | C) ≤ v_j − v_{j+2}`. -/
+/-- **(19)** The collar-move chain `W_g ≤ E Var(Y_j | C) ≤ v_j − v_{j+2}`. -/
 theorem A4_collar {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
     {κ' : Type*} [DecidableEq κ'] (hp : ∀ ω, 0 ≤ p ω) (c : ℕ → Ω → ι)
     (hchain : ∀ j, Refines (c j) (c (j+1))) (F : Ω → ℝ) (j : ℕ) {C : Ω → κ'}
@@ -400,24 +369,7 @@ theorem A4_collar {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : �
     W p C (Yc p c F j) ≤ vc p c F j - vc p c F (j+2) := by
   sorry
 
-/-- **(22)** Every lower bound `κ` of the level-set ratios satisfies `κ ≤ √(r(2 − r))`. -/
-theorem B3_ratio {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
-    {h : Ω → ι} (hp : ∀ ω, 0 ≤ p ω) (u : Ω → ℝ) (hu : ∀ ω, 0 ≤ u ω)
-    (hS : 0 < ∑ ω, p ω * u ω ^ 2) {κ : ℝ}
-    (hκ : ∀ a > 0, 0 < Pr p (thr (fun ω => u ω ^ 2) a) →
-      κ ≤ W p h (thr (fun ω => u ω ^ 2) a) / Pr p (thr (fun ω => u ω ^ 2) a)) :
-    κ ≤ Real.sqrt (W p h u / (∑ ω, p ω * u ω ^ 2) * (2 - W p h u / ∑ ω, p ω * u ω ^ 2)) := by
-  sorry
-
-/-- **(23)** A floor `κ` on all tail-side threshold ratios gives `η(κ) E(Y − m)² ≤ E Var(Y | h)`. -/
-theorem B4_energy_floor {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
-    {h : Ω → ι} (hp : ∀ ω, 0 ≤ p ω) (Y : Ω → ℝ) (m : ℝ) {κ : ℝ} (hκ : 0 < κ)
-    (hup : ∀ y, m < y → 0 < Pr p (thr Y y) → κ ≤ W p h (thr Y y) / Pr p (thr Y y))
-    (hlo : ∀ y, y < m → 0 < Pr p (thrLo Y y) → κ ≤ W p h (thrLo Y y) / Pr p (thrLo Y y)) :
-    etaOf κ * ∑ ω, p ω * (Y ω - m) ^ 2 ≤ W p h Y := by
-  sorry
-
-/-- **(24)** The two-collar inequality on a refining chain, with `t = tOf (etaOf κ) < 1`. -/
+/-- **(20)** The two-collar inequality on a refining chain, with `t = tOf (etaOf κ) < 1`. -/
 theorem B4_two_collar {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
     (hp : ∀ ω, 0 ≤ p ω) (c : ℕ → Ω → ι)
     (hchain : ∀ j, Refines (c j) (c (j+1))) (F : Ω → ℝ) (hF : ∑ ω, p ω * F ω = 0)
@@ -435,7 +387,7 @@ theorem B4_two_collar {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p
     0 ≤ vc p c F 0 := by
   sorry
 
-/-- **(25)** The same hypotheses give `v_N ≤ t^N · (v_0 / t)` for every window `N`. -/
+/-- **(21)** The same hypotheses give `v_N ≤ t^N · (v_0 / t)` for every window `N`. -/
 theorem B4_geometric {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
     (hp : ∀ ω, 0 ≤ p ω) (c : ℕ → Ω → ι)
     (hchain : ∀ j, Refines (c j) (c (j+1))) (F : Ω → ℝ) (hF : ∑ ω, p ω * F ω = 0)
@@ -445,17 +397,6 @@ theorem B4_geometric {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p 
     (hlo : ∀ j y, y < m j → 0 < Pr p (thrLo (Yc p c F j) y) →
       κ ≤ W p (c (j+2)) (thrLo (Yc p c F j) y) / Pr p (thrLo (Yc p c F j) y)) (N : ℕ) :
     vc p c F N ≤ tOf (etaOf κ) ^ N * (vc p c F 0 / tOf (etaOf κ)) := by
-  sorry
-
-/-- **(26)** A small loss forces a near-predictable tail threshold: ratio `≤ √(ε(2 − ε))`. -/
-theorem threshold_exists {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
-    {h : Ω → ι} (hp : ∀ ω, 0 ≤ p ω) (Y : Ω → ℝ) (m : ℝ) {ε : ℝ}
-    (hε1 : ε ≤ 1) (hpos : 0 < ∑ ω, p ω * (Y ω - m) ^ 2)
-    (hloss : W p h Y ≤ ε * ∑ ω, p ω * (Y ω - m) ^ 2) :
-    (∃ y, m < y ∧ 0 < Pr p (thr Y y) ∧
-        W p h (thr Y y) / Pr p (thr Y y) ≤ Real.sqrt (ε * (2 - ε))) ∨
-    (∃ y, y < m ∧ 0 < Pr p (thrLo Y y) ∧
-        W p h (thrLo Y y) / Pr p (thrLo Y y) ≤ Real.sqrt (ε * (2 - ε))) := by
   sorry
 
 end YMCollarReduction

@@ -13,7 +13,7 @@ project:
     Re <w, T^(2n) w>, each of several collar-decay hypotheses with one common
     rate (relative shell loss, a restarted future budget, a two-collar
     inequality, future-only predictors at the full separation) gives
-    ||T|| < 1. Also: a fixed-buffer interlacing lemma, and, for a gapped
+    ||T|| < 1. Also, for a gapped
     three-mode Gaussian model, the coefficient plateau and the Hilbert-space
     projection formula at zero noise, by which the uniform two-collar
     inequality fails for one linear reading, so a spectral gap does not
@@ -23,9 +23,10 @@ project:
     the kernel. On
     finite probability spaces: the collar-move identities (the same-cell
     heat bath displaces a predictor by exactly 2W, any same-cell coupling by
-    at most 4W, and W is bounded by the two-collar loss) and the
-    sqrt(eps(2-eps)) branch of a level-set threshold lemma, closing into the
-    two-collar inequality. This entry does not prove the mass gap and
+    at most 4W, and W is bounded by the two-collar loss), and the
+    two-collar inequality with geometric decay from a floor on threshold
+    ratios, through the classical level-set (Cheeger) bound, which is proved
+    here but not compared. This entry does not prove the mass gap and
     constructs no gauge theory; the estimate on the actual stopped law is
     open.
   authors:
@@ -42,17 +43,21 @@ sources:
   - title: "Yang-Mills mass gap: a Lean-checked reduction to collar decay, and the open estimate"
     authors: ["Stephanie Alexander"]
     type: "original-proof"
-    location: "README.md sections 3, 6.1-6.2, 9 and 10; Challenge.lean and Solution.lean"
+    location: "README.md sections 3, 6.1-6.2 and 9; Challenge.lean and Solution.lean"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      The twenty-six compared statements are proved in this development: the
-      reduction of a transfer gap to collar decay (statements 1-10),
-      fixed-buffer interlacing (11-12), the two-collar counterexample (13-17),
-      the collar-move identities (18-21) and the threshold lemma (22-26).
-      Statements 1-2 (log-convex sequences) and 18-20 (conditional variance on
+      The twenty-one compared statements are proved in this development: the
+      reduction of a transfer gap to collar decay (statements 1-10), the
+      two-collar counterexample (11-15), the collar-move identities (16-19)
+      and the two-collar inequality from a threshold-ratio floor (20-21).
+      Statements 1-2 (log-convex sequences) and 16-18 (conditional variance on
       finite spaces) are elementary facts, formalized here (statement 1 is used
-      in the proofs of statements 2 and 3); no novelty is claimed for them. Who drafted what is stated in
+      in the proofs of statements 2 and 3); no novelty is claimed for them.
+      The classical level-set (Cheeger) bound that statements 20-21 use
+      (B3_ratio, B4_energy_floor and threshold_exists in FiniteThreshold) is
+      proved in this repository but not compared (README sections 6.1(e) and
+      10). Who drafted what is stated in
       README section 11. The dense-set step through which statements 3-5, 7,
       9 and 10 are proved (dense_even_moment_gap and
       dense_even_autocorrelation_gap in CollarReduction) is proved in this
@@ -136,18 +141,17 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized, twenty-six compared theorems, hypotheses inline. (1)-(2)
+    Formalized, twenty-one compared theorems, hypotheses inline. (1)-(2)
     log-convex sequences with an eventual geometric bound obey the sharp
     bound, stable under pointwise limits; (3) cofinal trial word moments;
     (4)-(5) relative shell losses, infinite and finite windows; (6)-(7)
     restarted budgets; (8)-(9) two-collar budgets; (10) future-only
-    full-separation budgets; (11)-(12) fixed-buffer interlacing; (13) the
+    full-separation budgets; (11) the
     two-collar counterexample, exact arithmetic (its decay bound for every
-    noise level d >= 0); (14)-(16) its Hilbert-space model at d = 0; (17) the
-    retention bound in operator-norm form; (18)-(21) the collar-move
-    identities on finite spaces; (22)-(26) the threshold lemma on finite
-    spaces (sqrt(eps(2-eps)) branch, energy floor, two-collar inequality and
-    geometric decay). (3)-(5), (7), (9) and (10) are proved through a
+    noise level d >= 0); (12)-(14) its Hilbert-space model at d = 0; (15) the
+    retention bound in operator-norm form; (16)-(19) the collar-move
+    identities on finite spaces; (20)-(21) the two-collar inequality and
+    geometric decay from a threshold-ratio floor, on finite spaces. (3)-(5), (7), (9) and (10) are proved through a
     dense-set step (a common geometric rate on a dense set bounds a
     self-adjoint operator), proved in CollarReduction and not compared.
   sorry_count: 0
@@ -184,7 +188,7 @@ automation:
       tool_setup: >-
         Astra drafted and built the Lean modules CollarReduction (statements
         1-10, the dense-set step and the auxiliary lemmas) and BufferInterlacing
-        (statements 11-12) against Lean 4.31.0 and Mathlib fabf563a, wrote them into the
+        (two lemmas, not compared) against Lean 4.31.0 and Mathlib fabf563a, wrote them into the
         author's working folder, and supplied the written proofs and arguments
         credited to it in the README. Astra is one assistant throughout: the
         numbered rounds of written proofs and the later heat-bath replies are
@@ -214,24 +218,26 @@ fidelity:
     all words and trial levels; prefactors may depend on the word. In
     statements 5, 7, 9 and 10 each word has one bound on the initial size
     (and, in 10, one coefficient C) that serves every window. (c) THE
-    COUNTEREXAMPLE. Statement 13 is exact arithmetic on the coefficients, and its
+    COUNTEREXAMPLE. Statement 11 is exact arithmetic on the coefficients, and its
     decay bound v j <= (1/4)^j Var F is proved for every noise level d >= 0.
-    That v j is the future-only predictor variance (14-16) is proved at
+    That v j is the future-only predictor variance (12-14) is proved at
     d = 0 only. That Gaussian conditional
     expectation is orthogonal projection onto the closed linear span, and
-    the Markov identity giving hypothesis hmarkov of (17), are modelling
+    the Markov identity giving hypothesis hmarkov of (15), are modelling
     steps outside the kernel.
   notes: >-
     The proof modules CollarReduction, BufferInterlacing,
     TwoCollarCounterexample and FiniteThreshold carry the full development;
-    the Challenge definitions of statements 13-26 are definitionally equal to
+    the Challenge definitions of statements 11-21 are definitionally equal to
     the module definitions (Solution carries private rfl bridges for eight of
-    the twelve definitions of statements 13-17).
-    (d) FINITE SPACES. Statements 18-26 are on a finite type with
+    the twelve definitions of statements 11-15).
+    (d) FINITE SPACES. Statements 16-21 are on a finite type with
     nonnegative, unnormalised weights; conditioning is on the fibres of a
     map. The continuous case, the optimal constant 2/sqrt 3 and the
-    application to the stopped law are not formalized. Four further module
-    lemmas are not compared (README section 10).
+    application to the stopped law are not formalized. The four auxiliary
+    lemmas of CollarReduction, the two fixed-buffer lemmas of
+    BufferInterlacing and the three classical level-set lemmas of
+    FiniteThreshold are proved but not compared (README section 10).
 
 review:
   status: "unreviewed"
@@ -294,16 +300,6 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "One bound A on v 0 and one coefficient C per word serve every window; moment bounded by C sqrt(v (2n)); budget through 2n."
-    - source: "this work: fixed-buffer rank-one interlacing"
-      lean: "YMCollarReduction.fixed_buffer_interlacing"
-      module: "Solution"
-      status: "proved"
-      note: "The subtraction annihilates u and keeps a witness y orthogonal to u."
-    - source: "this work: dense test sets cannot beat s/d"
-      lean: "YMCollarReduction.dense_buffer_ratio_floor"
-      module: "Solution"
-      status: "proved"
-      note: "By continuity of the quadratic form."
     - source: "this work: two-collar counterexample, exact arithmetic"
       lean: "YMCollarReduction.two_collar_counterexample"
       module: "Solution"
@@ -350,16 +346,6 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Good event G as weights p * 1_G; C finer than c_{j+2}."
-    - source: "this work: threshold lemma, ratio form (finite spaces)"
-      lean: "YMCollarReduction.B3_ratio"
-      module: "Solution"
-      status: "proved"
-      note: "kappa <= sqrt(r(2 - r)), r = W p h u / sum p u^2."
-    - source: "this work: energy floor from a threshold-ratio floor (finite spaces)"
-      lean: "YMCollarReduction.B4_energy_floor"
-      module: "Solution"
-      status: "proved"
-      note: "eta(kappa) = 1 - sqrt(1 - kappa^2); any centring m."
     - source: "this work: the two-collar inequality from a threshold-ratio floor (finite spaces)"
       lean: "YMCollarReduction.B4_two_collar"
       module: "Solution"
@@ -370,11 +356,6 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Through finite_two_collar_geometric."
-    - source: "this work: small loss forces a near-predictable threshold (finite spaces)"
-      lean: "YMCollarReduction.threshold_exists"
-      module: "Solution"
-      status: "proved"
-      note: "Ratio <= sqrt(eps(2 - eps)) for eps <= 1."
 
 acknowledgements: >-
   Built on Mathlib and the Lean 4 toolchain. The construction the reduction
