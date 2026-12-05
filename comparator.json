@@ -2,8 +2,6 @@
  "challenge_module": "Challenge",
  "solution_module": "Solution",
  "theorem_names": [
-  "YMCollarReduction.logConvex_geometric_bound",
-  "YMCollarReduction.logConvex_geometric_limit",
   "YMCollarReduction.norm_le_of_cofinal_trial_word_moments",
   "YMCollarReduction.norm_le_of_cofinal_shell_losses",
   "YMCollarReduction.norm_le_of_cofinal_finite_shell_losses",
@@ -17,9 +15,6 @@
   "YMCollarReduction.predictor_variance",
   "YMCollarReduction.norm_F_sq",
   "YMCollarReduction.retention_bound",
-  "YMCollarReduction.A1_W_isLeast",
-  "YMCollarReduction.A2_heatBath",
-  "YMCollarReduction.A3_coupling_le",
   "YMCollarReduction.A4_collar",
   "YMCollarReduction.B4_two_collar",
   "YMCollarReduction.B4_geometric"

@@ -36,12 +36,12 @@ Every item below carries one of seven labels. §8 uses its own short labels, def
 
 | File | Content |
 |---|---|
-| `CollarReduction.lean` | The reduction: statements 1–10 below, the dense-set step through which statements 3–5, 7, 9 and 10 are proved (§3), and four auxiliary lemmas (§10). |
+| `CollarReduction.lean` | The reduction: statements 1–8 below, the dense-set step through which statements 1–3, 5, 7 and 8 are proved and the two log-convex lemmas (§3), and four auxiliary lemmas (§10). |
 | `BufferInterlacing.lean` | Two lemmas, proved but not compared (§10): a rank-one boundary subtraction keeps a witness to the second mode. |
-| `TwoCollarCounterexample.lean` | Statements 11–15: a gapped model in which the uniform two-collar inequality fails. |
-| `FiniteThreshold.lean` | Statements 16–21: the collar-move identities and the two-collar inequality on finite probability spaces (§6); also three classical lemmas, proved but not compared (§6.1(e), §10). |
-| `Challenge.lean` | The twenty-one compared statements, with `sorry` as proof. Imports Mathlib only. |
-| `Solution.lean` | The same twenty-one statements, proved by transfer from `CollarReduction.lean`, `TwoCollarCounterexample.lean` and `FiniteThreshold.lean`. |
+| `TwoCollarCounterexample.lean` | Statements 9–13: a gapped model in which the uniform two-collar inequality fails. |
+| `FiniteThreshold.lean` | Statements 14–16: the collar-move chain and the two-collar inequality on finite probability spaces (§6); also three standard conditional-variance facts and three classical lemmas, proved but not compared (§6.1(e), §6.2(b), §10). |
+| `Challenge.lean` | The sixteen compared statements, with `sorry` as proof. Imports Mathlib only. |
+| `Solution.lean` | The same sixteen statements, proved by transfer from `CollarReduction.lean`, `TwoCollarCounterexample.lean` and `FiniteThreshold.lean`. |
 | `comparator.json`, `formalization.yaml` | Machine-readable list of the compared statements; project metadata (schema v0.4). |
 | `BUILD.txt` | Toolchain, build commands and results, axiom audit, statement-identity check, file hashes. |
 
@@ -73,30 +73,28 @@ that the limit state is a single phase. That is not proved here.
 
 ## 3. The reduction (proved in Lean)
 
-Statements 1–10, and the dense-set step described below the table, were drafted in Lean by Astra and compiled
+Statements 1–8, and the dense-set step and log-convex lemmas described below the table, were drafted in Lean by Astra and compiled
 again independently here (§11).
 
-Common setting of statements 3–5, 7, 9 and 10 (statements 1, 2, 6 and 8 are their scalar ingredients;
-their dense-set ingredient is described below the table): `T` is a bounded self-adjoint operator on a real or complex Hilbert space `H`
+Common setting of statements 1–3, 5, 7 and 8 (statements 4 and 6 are their scalar ingredients;
+their dense-set and log-convex ingredients are described below the table): `T` is a bounded self-adjoint operator on a real or complex Hilbert space `H`
 (the transfer for one time step Δ (one collar), on the subspace orthogonal to the vacuum). `W` is
 a set of trial words whose **linear span is dense**. Along a filter `l` of trial levels `i`, real
 numbers `b w i n` converge to the even correlations `Re ⟪w, T^(2n) w⟫`.
 
 | # | Lean name | Statement (informal; the Lean statement is authoritative) |
 |---|---|---|
-| 1 | `logConvex_geometric_bound` | A nonnegative log-convex sequence with an eventual bound `C qⁿ` satisfies `b n ≤ b 0 · qⁿ` for every `n`. |
-| 2 | `logConvex_geometric_limit` | This sharp bound passes to pointwise limits; constants and cutoffs may vary along the family. |
-| 3 | `norm_le_of_cofinal_trial_word_moments` | If, for each word, trial moment sequences that are nonnegative, log-convex and eventually bounded by `C q^(2n)` occur frequently along `l`, then `‖T‖ ≤ q`. `C` and the cutoff may depend on the trial. |
-| 4 | `norm_le_of_cofinal_shell_losses` | Squared predictor norms that contract by `q²` at every collar, compared with the trial moment at the full separation, give, for `0 < q < 1` (with nonnegative log-convex trial moments, as in 3), `‖T‖ ≤ q`, so `‖T‖ < 1`. |
-| 5 | `norm_le_of_cofinal_finite_shell_losses` | Finite windows, for `0 < q < 1`: at separation `2n`, only the first `n` collar losses are needed, each at least a fraction `1 − q²` of the incoming squared norm, with one bound on the initial squared norm per word, serving every window, and `b w i n ≤ ‖M_n‖²`. Conclusion `‖T‖ ≤ q`, so `‖T‖ < 1`. |
-| 6 | `finite_restarted_budget_geometric` | If `B ≥ 0` and `∑_{j<k≤N} v_k ≤ B v_j` for all `j ≤ N`, then `v_N ≤ (1+B)(B/(1+B))^N v_0`. |
-| 7 | `norm_le_of_cofinal_restarted_budgets` | A common restarted budget `B > 0` on finite trial windows gives `‖T‖ ≤ √(B/(1+B)) < 1`. Each word has one bound `A` on the initial squared norm `‖M_0‖²` that serves every window; for each `n`, windows of length `n` on which the budget holds and `b w i n ≤ ‖M_n‖²` (the endpoint squared norm bounds the trial moment) occur frequently along `l`. |
-| 8 | `finite_two_collar_geometric` | If `v_0 ≥ 0`, `v` is nonincreasing on a window, and `v_{j+1} + v_{j+2} ≤ (t + t²) v_j` with `0 < t ≤ 1`, then `v_N ≤ t^N v_0 / t`. |
-| 9 | `norm_le_of_cofinal_two_collar_budgets` | A common two-collar constant `0 < t < 1` on finite trial windows, on which the squared predictor norms are nonincreasing, gives `‖T‖ ≤ √t`, so `‖T‖ < 1`. As in 7, each word has one bound `A` on `‖M_0‖²` that serves every window, and on the windows `b w i n ≤ ‖M_n‖²`; for each `n`, such windows occur frequently along `l`. |
-| 10 | `norm_le_of_cofinal_full_future_budgets` | Future-only predictors at the full separation: if the moment is at most `C √v_{2n}` and a restarted budget holds through `2n`, then `‖T‖ ≤ √(B/(1+B)) < 1`. Each word has one bound `A` on `v_0` and one coefficient `C`, and both serve every window; for each `n`, such windows occur frequently along `l`, as in 7. |
+| 1 | `norm_le_of_cofinal_trial_word_moments` | If, for each word, trial moment sequences that are nonnegative, log-convex and eventually bounded by `C q^(2n)` occur frequently along `l`, then `‖T‖ ≤ q`. `C` and the cutoff may depend on the trial. |
+| 2 | `norm_le_of_cofinal_shell_losses` | Squared predictor norms that contract by `q²` at every collar, compared with the trial moment at the full separation, give, for `0 < q < 1` (with nonnegative log-convex trial moments, as in 1), `‖T‖ ≤ q`, so `‖T‖ < 1`. |
+| 3 | `norm_le_of_cofinal_finite_shell_losses` | Finite windows, for `0 < q < 1`: at separation `2n`, only the first `n` collar losses are needed, each at least a fraction `1 − q²` of the incoming squared norm, with one bound on the initial squared norm per word, serving every window, and `b w i n ≤ ‖M_n‖²`. Conclusion `‖T‖ ≤ q`, so `‖T‖ < 1`. |
+| 4 | `finite_restarted_budget_geometric` | If `B ≥ 0` and `∑_{j<k≤N} v_k ≤ B v_j` for all `j ≤ N`, then `v_N ≤ (1+B)(B/(1+B))^N v_0`. |
+| 5 | `norm_le_of_cofinal_restarted_budgets` | A common restarted budget `B > 0` on finite trial windows gives `‖T‖ ≤ √(B/(1+B)) < 1`. Each word has one bound `A` on the initial squared norm `‖M_0‖²` that serves every window; for each `n`, windows of length `n` on which the budget holds and `b w i n ≤ ‖M_n‖²` (the endpoint squared norm bounds the trial moment) occur frequently along `l`. |
+| 6 | `finite_two_collar_geometric` | If `v_0 ≥ 0`, `v` is nonincreasing on a window, and `v_{j+1} + v_{j+2} ≤ (t + t²) v_j` with `0 < t ≤ 1`, then `v_N ≤ t^N v_0 / t`. |
+| 7 | `norm_le_of_cofinal_two_collar_budgets` | A common two-collar constant `0 < t < 1` on finite trial windows, on which the squared predictor norms are nonincreasing, gives `‖T‖ ≤ √t`, so `‖T‖ < 1`. As in 5, each word has one bound `A` on `‖M_0‖²` that serves every window, and on the windows `b w i n ≤ ‖M_n‖²`; for each `n`, such windows occur frequently along `l`. |
+| 8 | `norm_le_of_cofinal_full_future_budgets` | Future-only predictors at the full separation: if the moment is at most `C √v_{2n}` and a restarted budget holds through `2n`, then `‖T‖ ≤ √(B/(1+B)) < 1`. Each word has one bound `A` on `v_0` and one coefficient `C`, and both serve every window; for each `n`, such windows occur frequently along `l`, as in 5. |
 
-**One initial bound per word (statements 5, 7, 9 and 10).** The bound on the initial size, and in
-statement 10 the coefficient `C`, depend only on the word, not on the window length `n` or the trial
+**One initial bound per word (statements 3, 5, 7 and 8).** The bound on the initial size, and in
+statement 8 the coefficient `C`, depend only on the word, not on the window length `n` or the trial
 level. If they could grow with `n`, every hypothesis would hold for `T = I`, whose moments
 `⟪w, T^(2n) w⟫ = ‖w‖²` do not decay, and the conclusion would be false.
 
@@ -104,7 +102,7 @@ level. If they could grow with `n`, every hypothesis would hold for `T = I`, who
 `dense_even_moment_gap`: if `q > 0` and every `x` in a dense set has `‖⟪x, T^(2n) x⟫‖ ≤ C_x q^(2n)`
 for all `n`, with `C_x ≥ 0`, then `‖T‖ ≤ q`; the prefactor `C_x` may depend on `x`. It also proves
 `dense_even_autocorrelation_gap`, the same with one-sided bounds on `Re ⟪x, T^(2n) x⟫`. Statements
-3–5, 7, 9 and 10 are proved through this step. It is not among the compared statements: after
+1–3, 5, 7 and 8 are proved through this step. It is not among the compared statements: after
 translation, it is the spectral step of Proposition 2.1 (decay of correlations on a dense class
 implies a gap) of Bhattacharjee, Bhattacharya, Lockwood, Romanov, Sessford and Singha Roy, *The SU(2)
 Yang–Mills Mass Gap Δ > 0 from a Single Finite-Volume Bound* (Preprints.org, doi
@@ -115,23 +113,30 @@ Lean development proves this passage ('one direction of Proposition 2.1'). In th
 vectors, give a gap. Its continuous-time form, `gap_of_cluster_time`, is item 4.49 of its statement
 map. We read the statements only; the two formalizations are not compared at signature level.
 
-**Statement 3 contains this step.** Take constant trial sequences, `b w i n = Re ⟪w, T^(2n) w⟫`.
-They are nonnegative and log-convex automatically, so statement 3's hypotheses reduce to an
+**Statement 1 contains this step.** Take constant trial sequences, `b w i n = Re ⟪w, T^(2n) w⟫`.
+They are nonnegative and log-convex automatically, so statement 1's hypotheses reduce to an
 eventual bound `‖Tⁿ w‖² ≤ C_w q^(2n)` for each `w` in a set with dense linear span, and it gives the
 step (for a dense span, with eventual bounds). That special case is, after the same translation,
 the direction of Proposition 2.1 above, and a diagonal-only form of `gap_of_cluster`. What
-statement 3 adds is the passage through trial sequences: they need only converge to the even
-correlations along `l` and succeed frequently, and their eventual bounds are sharpened by the
-log-convexity of statement 1. Statements 4, 5, 7, 9 and 10 contain the step in the same way, for
-`q < 1`, when the predictor norms or budgets are taken geometric. Beyond statement 3's trial sequences,
-what they add are their collar-decay hypotheses. Statements 1–2 are elementary facts about log-convex sequences.
+statement 1 adds is the passage through trial sequences: they need only converge to the even
+correlations along `l` and succeed frequently, and their eventual bounds are sharpened by
+log-convexity (`logConvex_geometric_bound`, below). Statements 2, 3, 5, 7 and 8 contain the step in the same way, for
+`q < 1`, when the predictor norms or budgets are taken geometric. Beyond statement 1's trial sequences,
+what they add are their collar-decay hypotheses.
+
+**The log-convex lemmas (proved in Lean, not compared).** `CollarReduction.lean` also proves
+`logConvex_geometric_bound`: a nonnegative log-convex sequence with an eventual bound `C qⁿ`
+satisfies `b n ≤ b 0 · qⁿ` for every `n`; statement 1 is proved through it. It also proves
+`logConvex_geometric_limit`: this sharp bound passes to pointwise limits, with constants and cutoffs
+that may vary along the family. They are elementary facts about log-convex sequences and are not
+compared (§10).
 
 **What the Lean statements do not contain.** No σ-algebras, no stopped law, no lattice, no limit.
 The predictors enter as arbitrary sequences of vectors `M : ℕ → E i` in seminormed groups, or as
 sequences of reals. Each statement needs **one** rate (`q`, `t` or `B`) common to all words and
 trial levels. The prefactors may depend on the word.
 
-**What the reduction needs from the construction.** Statement 3 needs only decay **relative to
+**What the reduction needs from the construction.** Statement 1 needs only decay **relative to
 the word's original variance, with a word-dependent prefactor**. Estimate E (§5) implies it
 (§4); the converse is not claimed.
 
@@ -142,7 +147,7 @@ at separation `2nΔ` is measurable with respect to the exterior `G_{2n−d}`, fo
 margin `d`, once the period and separation are large. The tower property and Cauchy–Schwarz then
 give `|E[F Ḡ]| ≤ ‖F‖₂ ‖G‖₂ q^(2n−d)`. Microscopic reflection positivity gives nonnegative
 log-convex reflected moments. Fixed-time approximation of the physical words by trials, and the
-dense span in the excited Hilbert space, then feed statement 3 (or 5). The conclusion is
+dense span in the excited Hilbert space, then feed statement 1 (or 3). The conclusion is
 
   `‖e^{−ΔH}‖ ≤ √(1 − η)` on the vacuum-orthogonal sector, so the mass is at least `−log(1 − η)/(2Δ)`.
 
@@ -199,7 +204,7 @@ sgn F has the same plateau shape (observed by Astra; written proof in our
 review, not formalized). For the manuscript's stopped law, the
 all-reading form is neither proved nor shown false. The model does not refute E as stated above
 (per word, on a chosen spanning family, with a margin), nor the restarted-budget hypothesis of
-statement 7. The weaker relative-decay target that statement 3 consumes holds in the model.
+statement 5. The weaker relative-decay target that statement 1 consumes holds in the model.
 
 **A caution on budgets.** A restarted budget demanded uniformly over the time period and over
 arbitrarily long windows is false even for a perfectly observed gapped chain (written proof (A),
@@ -209,7 +214,7 @@ not formalized). Take the period to infinity first, or restrict the windows.
 
 **Scope.** These are tools toward E in the form of §5: one η for one spanning family of words, per word, with a
 margin, on future-only exteriors. A uniform `κ` floor (§6.1) or `W_g/v_j` floor (§6.2) on the words of the
-spanning family gives their two-collar loss, the input of statements 8–9 (E with collar width 2Δ). Neither floor
+spanning family gives their two-collar loss, the input of statements 6–7 (E with collar width 2Δ). Neither floor
 is necessary (§6.1 Scope, §6.2(c)). `J` (§6.1(c)) is equivalent to the two-collar loss up to a square root, so a
 `J` floor restates that loss. Required uniformly over **all** readings, each of these floors implies the
 all-reading two-collar form of §5, and so fails for the plateau reading in the model of §9 ("What E is not", §5).
@@ -241,11 +246,11 @@ measured by `p_A = Pr(A | H)` and the ratio `E[p_A(1 − p_A)]/Pr A`.
   copy of `Y` given `H`. Then `J = E|φ(Y) − φ(Y′)|/(2v_j)` satisfies `ε/2 ≤ J ≤ (2/√3)√ε`. So `J`
   is equivalent to the loss up to a square root. A bound on `J` restates the loss; it is not
   progress on it.
-- **(d) Proved in Lean, on finite probability spaces.** Compared (statements 20–21 below): the
+- **(d) Proved in Lean, on finite probability spaces.** Compared (statements 15–16 below): the
   two-collar inequality with `t = (√(9 − 4η) − 1)/2 ∈ [(√5 − 1)/2, 1)`, and geometric decay through
-  statement 8. Proved in `FiniteThreshold.lean` but not compared, because they are the classical
+  statement 6. Proved in `FiniteThreshold.lean` but not compared, because they are the classical
   argument of (e) (§10): the energy floor with `η = 1 − √(1 − κ²)`, for any centring `m`
-  (`B4_energy_floor`, through which statements 20–21 are proved); its ratio form (`B3_ratio`); and the
+  (`B4_energy_floor`, through which statements 15–16 are proved); its ratio form (`B3_ratio`); and the
   `√(ε(2 − ε))` branch of (a) (`threshold_exists`).
 
   Not formalized: the constant `2/√3` and its optimality, the `3/4`, `J`, the continuous case,
@@ -253,7 +258,7 @@ measured by `p_A = Pr(A | H)` and the ratio `E[p_A(1 − p_A)]/Pr A`.
 - **(e) The classical argument behind (d), and what is added to it.** The bound behind (d) is the
   classical level-set (Cheeger) argument with its sharp constant, written here for one reversible
   kernel on a finite space. Its three lemmas are therefore proved but not compared (§10).
-  Statements 20–21 are what is added.
+  Statements 15–16 are what is added.
   - **The kernel.** The same-cell redraw, which draws a new point from `p` restricted to the current
     cell of `H`, is a reversible Markov kernel with stationary measure `p`. Lean uses its edge weight
     `K(ω, ω′) = p(ω) p(ω′)/p(cell)`: symmetric (`K_symm`), with marginals `p` (`K_row`, `K_col`). Its
@@ -279,14 +284,14 @@ measured by `p_A = Pr(A | H)` and the ratio `E[p_A(1 − p_A)]/Pr A`.
     centre by sign; either way each tail-side threshold then has mass at most `1/2`. Here the ratio is
     normalized by `Pr A` alone, so any centring `m` works. That is also classical: Lawler and Sokal,
     Theorem 3.1 (constant `κ²/2`), and, with the sharp constant, Chen and Wang, Theorem 1.1.
-  - **What is added: nested conditional predictors (statements 20–21).** Take `Y = M_j = E[F | G_j]`
+  - **What is added: nested conditional predictors (statements 15–16).** Take `Y = M_j = E[F | G_j]`
     and `H = G_{j+2}`. Along the refining chain the predictors are orthogonal projections, so
-    `W(M_j) = E Var(M_j | G_{j+2}) = v_j − v_{j+2}` (`chain_pythagoras`; a conjunct of statement 20).
+    `W(M_j) = E Var(M_j | G_{j+2}) = v_j − v_{j+2}` (`chain_pythagoras`; a conjunct of statement 15).
     With `F` centred, `Σ p (Y − m)² ≥ v_j` for every `m`. So the classical energy floor becomes the
     two-collar contraction `v_{j+2} ≤ (1 − η) v_j`. Together with `v_{j+1} ≤ v_j` it gives
-    `v_{j+1} + v_{j+2} ≤ (2 − η) v_j = (t + t²) v_j`, with `t = (√(9 − 4η) − 1)/2 < 1`: statement 20.
-    These are the hypotheses of statement 8, which the reduction consumes (statements 8–9); statement
-    21 is the resulting geometric decay. We did not find this step in the sources cited here. The
+    `v_{j+1} + v_{j+2} ≤ (2 − η) v_j = (t + t²) v_j`, with `t = (√(9 − 4η) − 1)/2 < 1`: statement 15.
+    These are the hypotheses of statement 6, which the reduction consumes (statements 6–7); statement
+    16 is the resulting geometric decay. We did not find this step in the sources cited here. The
     finite-space formalization is also this entry's; the pinned Mathlib has no Cheeger inequality.
   - **Sources.** J. Cheeger, "A lower bound for the smallest eigenvalue of the Laplacian", in
     *Problems in Analysis* (R. C. Gunning, ed.), Princeton Univ. Press, 1970, pp. 195–199,
@@ -323,8 +328,9 @@ Let `G` be the manuscript's good-field event and `C ⊇ H` the frozen data. Defi
     `4W_g`.
   - **The chain.** `W_g ≤ E Var(Y | C) ≤ E Var(Y | H) = v_j − v_{j+2}`. Hence a uniform floor
     `W_g ≥ c·v_j` with `c > 0` gives `v_{j+2} ≤ (1 − c) v_j`.
-- **(b) Proved in Lean, on finite probability spaces** (statements 16–19 below). The minimiser,
-  the exact `2W`, the `4W` bound and the chain. The continuous heat bath, and the heat bath for
+- **(b) Proved in Lean, on finite probability spaces.** The chain is statement 14 below. The minimiser,
+  the exact `2W` and the `4W` bound are standard facts about conditional variance; they are proved in
+  `FiniteThreshold.lean` and not compared (§10). The continuous heat bath, and the heat bath for
   the manuscript's law, are not formalized; they rest on the written proof of (a).
 - **(c) The floor is not necessary** (model, written proof (A)).
   - The model: a fair two-state chain with eigenvalue `r`, and an exterior tag `W = A_j E_j`
@@ -361,16 +367,14 @@ Let `G` be the manuscript's good-field event and `C ⊇ H` the frozen data. Defi
 
 **The finite-space statements in Lean.** All are on a finite type `Ω` with nonnegative,
 unnormalised weights `p`, conditioning on the fibres of maps ("frozen data"). `W p c Y = E Var(Y | c)`.
-Statements 16–18 are standard facts about conditional variance, stated on finite spaces.
+The three standard facts of (b), the minimiser, the exact `2W` and the `4W` bound, are proved there
+and not compared (§10).
 
 | # | Lean name | Statement (informal; the Lean statement is authoritative) |
 |---|---|---|
-| 16 | `A1_W_isLeast` | `W p c Y` is the least value of `Σ p (Y − b ∘ c)²` over all `b`, attained at the conditional mean. |
-| 17 | `A2_heatBath` | The same-cell independent redraw displaces `Y` by exactly `2 W p c Y`. |
-| 18 | `A3_coupling_le` | Every coupling of `p` with itself supported on same-cell pairs displaces `Y` by at most `4 W p c Y`. |
-| 19 | `A4_collar` | On a refining chain `c_j`, with `Y_j = E[F | c_j]` and `v_j = E Y_j²`: for frozen data `C` finer than `c_{j+2}` and any event `G`, `W(p·1_G, C, Y_j) ≤ W(p, C, Y_j) ≤ v_j − v_{j+2}`. |
-| 20 | `B4_two_collar` | On a refining chain `c_j` with centred `F`: if at every `j` each tail-side threshold of `Y_j` about `m_j` of positive mass has ratio `W p c_{j+2} (1_A) / Pr p A ≥ κ > 0`, then, with `η = 1 − √(1 − κ²)` and `t = (√(9 − 4η) − 1)/2`: `0 < η ≤ 1`, `(√5 − 1)/2 ≤ t < 1`, `v_{j+1} ≤ v_j`, `v_{j+2} = v_j − E Var(Y_j | c_{j+2})`, `η v_j ≤ E Var(Y_j | c_{j+2})`, `v_{j+1} + v_{j+2} ≤ (t + t²) v_j`, and `0 ≤ v_0`. |
-| 21 | `B4_geometric` | Under the same hypotheses, `v_N ≤ t^N · (v_0 / t)` for every `N`. |
+| 14 | `A4_collar` | On a refining chain `c_j`, with `Y_j = E[F | c_j]` and `v_j = E Y_j²`: for frozen data `C` finer than `c_{j+2}` and any event `G`, `W(p·1_G, C, Y_j) ≤ W(p, C, Y_j) ≤ v_j − v_{j+2}`. |
+| 15 | `B4_two_collar` | On a refining chain `c_j` with centred `F`: if at every `j` each tail-side threshold of `Y_j` about `m_j` of positive mass has ratio `W p c_{j+2} (1_A) / Pr p A ≥ κ > 0`, then, with `η = 1 − √(1 − κ²)` and `t = (√(9 − 4η) − 1)/2`: `0 < η ≤ 1`, `(√5 − 1)/2 ≤ t < 1`, `v_{j+1} ≤ v_j`, `v_{j+2} = v_j − E Var(Y_j | c_{j+2})`, `η v_j ≤ E Var(Y_j | c_{j+2})`, `v_{j+1} + v_{j+2} ≤ (t + t²) v_j`, and `0 ≤ v_0`. |
+| 16 | `B4_geometric` | Under the same hypotheses, `v_N ≤ t^N · (v_0 / t)` for every `N`. |
 
 ### 6.3 A nonabelian witness (written proof (A); the orientation average re-derived by hand)
 
@@ -506,7 +510,7 @@ criterion).**
   - its own Lean formalization (github.com/anaxia-research/4Y-M, at commit `47372808` of 25 November
     2026; MIT, Lean 4.33). We read its README and statement list only. Its README states that it
     formalizes the paper's finite, algebraic and numerical parts. By name and description, its
-    statement list overlaps none of our 21 compared statements and has no Lean entry for Thm 25.6.
+    statement list overlaps none of our 16 compared statements and has no Lean entry for Thm 25.6.
 - The successor's abstract states a conditional SU(2) theorem: a gap in every Wightman continuum
   limit in which the thermal pressure of one box of fixed physical size stays below an explicit
   constant.
@@ -698,22 +702,22 @@ plateau shape. That case is not formalized.
 
 | # | Lean name | Statement (informal; the Lean statement is authoritative) |
 |---|---|---|
-| 11 | `two_collar_counterexample` | With `b_n = 3(1/6)ⁿ − 3(1/3)ⁿ + (1/2)ⁿ` and `v_j = Σ_{n≥j} b_n²`: `b₁ = b₂ = 0`; `v₁ = v₂ = v₃ = 331/157080`; no `t ∈ (0, 1)` satisfies `v₂ + v₃ ≤ (t + t²) v₁`; and `v_j ≤ (1/4)^j Var F` for every `d ≥ 0` and every `j`. |
-| 12 | `inner_O_O` | For orthonormal innovations `e : ℤ → H` in a real Hilbert space, the moving-average model `O_t = Σ_k Σ_m λ_k^m e_{t+m}` has the three-mode autocovariance (at `d = 0`). |
-| 13 | `predictor_variance` | The orthogonal projection of `F` onto the closed span of the future observations `{O_s : s ≥ j}` has squared norm `v_j`, for every `j` (`d = 0`). |
-| 14 | `norm_F_sq` | `‖F‖² = Var F` (`d = 0`). |
-| 15 | `retention_bound` | If `K ≤ M` and `M₀` are subspaces with orthogonal projections, `P_M F = ι(T^j g)` for a linear isometry `ι`, `0 ≤ q`, `‖T‖ ≤ q`, and `ι₀ g = P_{M₀} F` for a linear isometry `ι₀`, then `‖P_K F‖² ≤ q^(2j) ‖F‖²`. |
+| 9 | `two_collar_counterexample` | With `b_n = 3(1/6)ⁿ − 3(1/3)ⁿ + (1/2)ⁿ` and `v_j = Σ_{n≥j} b_n²`: `b₁ = b₂ = 0`; `v₁ = v₂ = v₃ = 331/157080`; no `t ∈ (0, 1)` satisfies `v₂ + v₃ ≤ (t + t²) v₁`; and `v_j ≤ (1/4)^j Var F` for every `d ≥ 0` and every `j`. |
+| 10 | `inner_O_O` | For orthonormal innovations `e : ℤ → H` in a real Hilbert space, the moving-average model `O_t = Σ_k Σ_m λ_k^m e_{t+m}` has the three-mode autocovariance (at `d = 0`). |
+| 11 | `predictor_variance` | The orthogonal projection of `F` onto the closed span of the future observations `{O_s : s ≥ j}` has squared norm `v_j`, for every `j` (`d = 0`). |
+| 12 | `norm_F_sq` | `‖F‖² = Var F` (`d = 0`). |
+| 13 | `retention_bound` | If `K ≤ M` and `M₀` are subspaces with orthogonal projections, `P_M F = ι(T^j g)` for a linear isometry `ι`, `0 ≤ q`, `‖T‖ ≤ q`, and `ι₀ g = P_{M₀} F` for a linear isometry `ι₀`, then `‖P_K F‖² ≤ q^(2j) ‖F‖²`. |
 
 **Reading.** The gap holds and the variance retained by the reading decays like `(1/4)^j`
 relative to `Var F`, yet the relative two-collar loss vanishes on the plateau. So a gap does not
-imply the all-reading two-collar form. Statement 15 is the operator form of the fact that, in a
+imply the all-reading two-collar form. Statement 13 is the operator form of the fact that, in a
 stationary hidden Markov model with independent observation noise, a centred past reading retains
 at most `q^(2j)` of its original variance.
 
 **Outside the kernel.** The model was first given as a written proof by Astra;
-we re-derived it and formalized it here. Not formalized: the `d > 0` case of statements 12–14 (a
+we re-derived it and formalized it here. Not formalized: the `d > 0` case of statements 10–12 (a
 cubic minimum-phase factor); that Gaussian conditional expectation is orthogonal projection onto
-the closed linear span; the model's instances of the hypotheses of statement 15: the transfer bound `‖T‖ ≤ 1/2` and the
+the closed linear span; the model's instances of the hypotheses of statement 13: the transfer bound `‖T‖ ≤ 1/2` and the
 Markov and independent-noise identity `hmarkov`; the bounded reading `sgn F` and the finite-window numbers.
 
 **Scope.** This is an abstract model, not the manuscript's stopped law. No reading of that law
@@ -721,16 +725,24 @@ with cancelling collars has been exhibited.
 
 ## 10. Lemmas proved in Lean but not compared
 
-These nine lemmas are not compared. The six of `BufferInterlacing.lean` and `CollarReduction.lean`
-were drafted in Lean by Astra, and the three of `FiniteThreshold.lean` by Claude (§11).
+These fourteen lemmas are not compared. The eight of `BufferInterlacing.lean` and `CollarReduction.lean`
+were drafted in Lean by Astra, and the six of `FiniteThreshold.lean` by Claude (§11). Eight of them are
+standard facts that the compared set left out because their claims are prior work: the two
+log-convex lemmas, the three classical level-set lemmas (§6.1(e)) and the three conditional-variance
+facts.
 
-- `FiniteThreshold.lean` proves the classical level-set (Cheeger) lemmas of §6.1(e); statements 20–21
+- `FiniteThreshold.lean` proves the classical level-set (Cheeger) lemmas of §6.1(e); statements 15–16
   are proved through the second. `B3_ratio`: for `u ≥ 0` with `Σ p u² > 0`, every lower bound `κ` of
   the ratios of the level sets `{u² ≥ a}`, `a > 0`, of positive mass satisfies `κ ≤ √(r(2 − r))`,
   `r = W p h u / Σ p u²`. `B4_energy_floor`: if every tail-side threshold about `m` of positive mass
   has ratio `≥ κ > 0`, then `(1 − √(1 − κ²)) Σ p (Y − m)² ≤ W p h Y`. `threshold_exists`: if
   `W p h Y ≤ ε Σ p (Y − m)²` with `ε ≤ 1` and `Σ p (Y − m)² > 0`, some tail-side threshold of positive
   mass has ratio at most `√(ε(2 − ε))`.
+- `FiniteThreshold.lean` also proves three standard facts about conditional variance on finite spaces
+  (§6.2(b)). `A1_W_isLeast`: `W p c Y` is the least value of `Σ p (Y − b ∘ c)²` over all `b`, attained
+  at the conditional mean. `A2_heatBath`: the same-cell independent redraw displaces `Y` by exactly
+  `2 W p c Y`. `A3_coupling_le`: every coupling of `p` with itself supported on same-cell pairs
+  displaces `Y` by at most `4 W p c Y`. No compared statement uses them.
 - `BufferInterlacing.lean` proves two, through a helper lemma, `two_mode_rayleigh_witness`. Neither the
   reduction nor any compared statement uses them.
   `fixed_buffer_interlacing`: if `A` is self-adjoint on a real Hilbert space with orthonormal
@@ -739,7 +751,11 @@ were drafted in Lean by Astra, and the three of `FiniteThreshold.lean` by Claude
   `s/d ≤ ‖S‖/d`, and `s ≤ s/d`. `dense_buffer_ratio_floor`: for any bounded `S`, `d > 0` and nonzero
   `y ⊥ u` with `⟪y, S y⟫ ≥ s ‖y‖²`, every bound `⟪x, S x⟫ ≤ C d ‖x‖²` holding on a set whose closure
   contains `u^⊥` has `C ≥ s/d`.
-- `CollarReduction.lean` proves four, which neither the reduction nor any compared statement uses:
+- `CollarReduction.lean` proves the two log-convex lemmas of §3. `logConvex_geometric_bound`: a
+  nonnegative log-convex sequence with an eventual bound `C qⁿ` satisfies `b n ≤ b 0 · qⁿ` for every
+  `n`; statement 1 is proved through it. `logConvex_geometric_limit`: this sharp bound passes to
+  pointwise limits; constants and cutoffs may vary along the family.
+- `CollarReduction.lean` also proves four, which neither the reduction nor any compared statement uses:
   `norm_sq_le_centered_of_orthogonal` (loss of a centred signal under an
   orthogonality constraint), `integral_inv_le_kantorovich` (the Kantorovich bound for the reciprocal
   of a probability density on `[m, M]`), `planar_su3_trace_variance_bounds` (three polynomial
@@ -766,7 +782,7 @@ endorsement.
   - **Astra** (OpenAI ChatGPT, GPT-6 Astra Pro), with access to the author's working folder, drafted the items
     below. It is one assistant throughout: the numbered rounds of written proofs and the later replies on the
     heat-bath route (§6.2(e)) are all Astra's. It drafted:
-    - the Lean module `CollarReduction.lean` (statements 1–10, the dense-set step of §3 and the four auxiliary lemmas of
+    - the Lean module `CollarReduction.lean` (statements 1–8, the dense-set step and log-convex lemmas of §3 and the four auxiliary lemmas of
       §10), which it wrote into the author's Lean file and built. Its lemma
       `dense_even_autocorrelation_gap` (part of the dense-set step) formalizes Lemma A1′, which a Claude
       session had stated and proved on paper the day before; Astra extended it to even powers, as needed for any
@@ -787,8 +803,8 @@ endorsement.
     form `J`; and the remark that thresholds alone do not give an operator bound, which needs all events of `σ(Y)`.
   - **Claude** (Anthropic, in Claude Code) drafted:
     - the limit passage of §4;
-    - the Lean modules `TwoCollarCounterexample.lean` (statements 11–15) and
-      `FiniteThreshold.lean` (statements 16–21 and the three classical lemmas of §10);
+    - the Lean modules `TwoCollarCounterexample.lean` (statements 9–13) and
+      `FiniteThreshold.lean` (statements 14–16, and the three conditional-variance facts and three classical lemmas of §10);
     - the stage-1 analysis of §8: the geometry, the vanishing and tube lemmas, the window lemma, Theorems 1, 1′, C
       and A, Corollary S, Props 1–4 and the sign-control argument. It answers a question posed in Astra's heat-bath reply (§6.2(e)) and starts
       from that reply's exact identities and its criterion for one-collar contraction. Its vanishing lemma carries an
@@ -803,7 +819,7 @@ endorsement.
   - Steps not checked are named where they matter.
   - No human has refereed any of the written proofs.
   - None of them is formalized, with two exceptions: the two-collar counterexample, only in part
-    (§9, 'Outside the kernel'), and the finite-space halves of §6.1–§6.2 (statements 16–21 and the lemmas of §6.1(e)).
+    (§9, 'Outside the kernel'), and the finite-space halves of §6.1–§6.2 (statements 14–16 and the lemmas of §6.1(e) and §6.2(b)).
 - **The stage-1 analysis of §8** was re-checked in three parts (§8.1, §8.2, §8.3), each step by step, in separate
   AI-assisted (Claude) review sessions. Their scripts were re-run, except the last three lines of one long
   exhaustive check behind Theorem C, which the review covered with independent controls. Two items were not
@@ -824,12 +840,12 @@ lake build
 ```
 
 - Lean `leanprover/lean4:v4.35.0-rc2`; Mathlib `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
-- The full build passes. Its only warnings are the twenty-one `declaration uses 'sorry'` warnings of
+- The full build passes. Its only warnings are the sixteen `declaration uses 'sorry'` warnings of
   `Challenge.lean`. There is no `sorry`, `admit`, `native_decide` or custom axiom outside
   `Challenge.lean`.
 - `#print axioms` gives exactly `[propext, Classical.choice, Quot.sound]` for each of the
-  twenty-one compared statements and for the 48 module theorems whose axioms the build prints.
-- The twenty-one statements and twenty-three definitions of `Challenge.lean` and `Solution.lean`
+  sixteen compared statements and for the 48 module theorems whose axioms the build prints.
+- The sixteen statements and twenty-three definitions of `Challenge.lean` and `Solution.lean`
   elaborate to identical terms up to binder names (see `BUILD.txt`).
 
 ## License

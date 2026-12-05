@@ -21,12 +21,11 @@ project:
     projection, the application of the abstract retention bound to the
     model, and the same plateau shape for the bounded sign are supplied outside
     the kernel. On
-    finite probability spaces: the collar-move identities (the same-cell
-    heat bath displaces a predictor by exactly 2W, any same-cell coupling by
-    at most 4W, and W is bounded by the two-collar loss), and the
-    two-collar inequality with geometric decay from a floor on threshold
-    ratios, through the classical level-set (Cheeger) bound, which is proved
-    here but not compared. This entry does not prove the mass gap and
+    finite probability spaces: the collar-move chain (the conditional
+    variance given finer frozen data, also on a good event, is bounded by
+    the two-collar loss), and the two-collar inequality with geometric decay
+    from a floor on threshold ratios, through the classical level-set
+    (Cheeger) bound, which is proved here but not compared. This entry does not prove the mass gap and
     constructs no gauge theory; the estimate on the actual stopped law is
     open.
   authors:
@@ -42,92 +41,97 @@ classification:
 sources:
   - title: "Yang-Mills mass gap: a Lean-checked reduction to collar decay, and the open estimate"
     authors: ["Stephanie Alexander"]
-    type: "other"
+    type: "original-proof"
     location: "README.md sections 3, 6.1-6.2 and 9; Challenge.lean and Solution.lean"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      The twenty-one compared statements are proved in this development: the
-      reduction of a transfer gap to collar decay (statements 1-10), the
-      two-collar counterexample (11-15), the collar-move identities (16-19)
-      and the two-collar inequality from a threshold-ratio floor (20-21).
-      Statements 1-2 (log-convex sequences) and 16-18 (conditional variance on
-      finite spaces) are elementary facts, formalized here (statement 1 is used
-      in the proofs of statements 2 and 3); no novelty is claimed for them.
-      The classical level-set (Cheeger) bound that statements 20-21 use
-      (B3_ratio, B4_energy_floor and threshold_exists in FiniteThreshold) is
-      proved in this repository but not compared (README sections 6.1(e) and
-      10). Who drafted what is stated in
-      README section 11. The dense-set step through which statements 3-5, 7,
-      9 and 10 are proved (dense_even_moment_gap and
-      dense_even_autocorrelation_gap in CollarReduction) is proved in this
-      repository but is not compared: after translation it is the spectral
-      step of Proposition 2.1 of the successor preprint listed below.
-      Statement 3 contains that step as its special case with constant trial
-      sequences; what statement 3 adds is the passage through trial sequences
-      that converge to the even correlations. Statements 4, 5, 7, 9 and 10
-      contain it likewise, with geometric predictor norms or budgets; beyond statement 3's trial
+      The sixteen compared statements are first presented in this
+      development: the reduction of a transfer gap to collar decay
+      (statements 1-8), the two-collar counterexample (9-13), the collar-move
+      chain (14) and the two-collar inequality from a threshold-ratio floor
+      (15-16). Standard facts whose claims are prior work are proved in this
+      repository but are not compared (README section 10): two log-convex
+      sequence lemmas (statement 1 is proved through the first); three facts
+      about conditional variance on finite spaces, among them the
+      finite-space case of the least-squares characterization of conditional
+      expectation (Durrett, below); and the classical level-set (Cheeger)
+      bound (B3_ratio, B4_energy_floor and threshold_exists; Chung and Chen
+      and Wang, below; README section 6.1(e)). Statements 15-16 apply that
+      bound to nested conditional predictors, and statement 15 records, as
+      one conjunct, its instance for each predictor of the chain; the
+      two-collar inequality and its geometric decay are this development.
+      Who drafted what is stated in README section 11. The dense-set step
+      through which statements 1-3, 5, 7 and 8 are proved
+      (dense_even_moment_gap and dense_even_autocorrelation_gap in
+      CollarReduction) is proved in this repository but is not compared:
+      after translation it is the spectral step of Proposition 2.1 of the
+      successor preprint listed below. Statement 1 contains that step as its
+      special case with constant trial sequences; what statement 1 adds is
+      the passage through trial sequences that converge to the even
+      correlations. Statements 2, 3, 5, 7 and 8 contain it likewise, with
+      geometric predictor norms or budgets; beyond statement 1's trial
       sequences, what they add are their collar-decay hypotheses (README
-      section 3). The
-      construction the reduction is written for, and the parallel work below,
-      are others'.
+      section 3). The construction the reduction is written for, and the
+      parallel work below, are others'.
   - title: "Probability: Theory and Examples, fifth edition"
     authors: ["Rick Durrett"]
     id: "https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf"
     type: "book"
     location: "Theorem 4.1.15, p. 213 of the author's Version 5 (11 January 2019)"
-    relationship: "independently-proves"
+    relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Statement 16 is the finite-space, unnormalised-weight version of the
-      classical least-squares characterization of conditional expectation.
-      The Lean proof was developed independently; this citation identifies
-      the prior mathematical result, not a source used to draft that proof.
+      The least-squares characterization of conditional expectation. Its
+      finite-space, unnormalised-weight case is A1_W_isLeast in
+      FiniteThreshold, proved in this repository and not compared (README
+      section 10). No compared statement is this result.
   - title: "Classical log-convex sequence and conditional-variance facts"
     type: "folklore"
-    location: "Compared statements 1-2 and 17-18; README sections 3 and 6.2"
-    relationship: "independently-proves"
+    location: "README sections 3, 6.2(b) and 10; CollarReduction and FiniteThreshold"
+    relationship: "background"
     note: >-
-      Statements 1-2 independently prove the elementary sharpening of an
-      eventual geometric bound for a nonnegative log-convex sequence and
-      its passage to pointwise limits. Statement 17 is the conditional
-      independent-copy identity giving twice the conditional variance;
-      statement 18 is the same-cell coupling bound giving at most four
-      times that variance, by centring and the quadratic triangle bound.
-      These are standard supporting facts, not claims of mathematical
-      novelty or priority. No particular historical origin is asserted.
+      The sharpening of an eventual geometric bound for a nonnegative
+      log-convex sequence and its passage to pointwise limits
+      (logConvex_geometric_bound, logConvex_geometric_limit), the conditional
+      independent-copy identity giving twice the conditional variance
+      (A2_heatBath), and the same-cell coupling bound giving at most four
+      times that variance (A3_coupling_le). These standard facts are proved
+      in this repository and are not compared. No novelty or priority is
+      claimed for them, and no particular historical origin is asserted.
   - title: "Spectral Graph Theory"
     authors: ["F. R. K. Chung"]
     id: "doi:10.1090/cbms/092"
     type: "book"
     location: "Chapter 2, Theorem 2.3 and its proof; revised chapter at https://fanchung.ucsd.edu/research/cb/ch2.pdf"
-    relationship: "adapts"
+    relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Statements 20-21 apply the classical sharp level-set (Cheeger) energy
-      bound to nested conditional predictors, identify the energy with the
-      two-collar variance loss, and obtain geometric decay through statement
-      8. README section 6.1(e) gives the translation and attribution. The
-      classical intermediate lemmas B3_ratio, B4_energy_floor and
-      threshold_exists are proved here but are not compared. This is a
-      mathematical adaptation; the present Lean proof was developed
+      The classical sharp level-set (Cheeger) energy bound and its
+      coarea/Cauchy-Schwarz proof. That bound and its intermediate lemmas
+      (B3_ratio, B4_energy_floor, threshold_exists) are proved in this
+      repository and not compared. Statements 15-16 apply it, through
+      B4_energy_floor, to nested conditional predictors, identify the energy
+      with the two-collar variance loss, and obtain geometric decay through
+      statement 6; statement 15 records the bound's instance for each
+      predictor of the chain as one conjunct. README section 6.1(e) gives
+      the translation and attribution. The Lean proof was developed
       independently before this source comparison.
   - title: "Cheeger's inequalities for general symmetric forms and existence criteria for spectral gap"
     authors: ["M.-F. Chen", "F.-Y. Wang"]
     id: "doi:10.1214/aop/1019160118; arXiv:math/9804150v1"
     type: "paper"
     location: "Equations (1.12) and (2.4), with the proofs of Theorems 1.1-1.2; arXiv version numbering"
-    relationship: "adapts"
+    relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      The sharp energy bound and its coarea/Cauchy-Schwarz proof are prior
-      work. Statements 20-21 use that bound for the reversible same-cell
-      redraw kernel and then for nested conditional predictors, as explained
-      in README section 6.1(e). The classical intermediate lemmas are not
-      compared; the nested-predictor application and its use in the collar
-      reduction are the present development. The source comparison does not
-      claim that this paper was used to draft the independently developed
-      Lean proof.
+      The sharp energy bound for general symmetric forms and its
+      coarea/Cauchy-Schwarz proof. Statements 15-16 use that bound, proved in
+      this repository and not compared, for the reversible same-cell redraw
+      kernel and then for nested conditional predictors, as explained in
+      README section 6.1(e); the nested-predictor application and its use in
+      the collar reduction are this development. This paper was not used to
+      draft the independently developed Lean proof.
   - title: "HumanizeYM v3 (manuscript, directory manuscript/HumanizeYM_v3)"
     authors: ["contributors to hairer/humanise-yang-mills"]
     id: "github.com/hairer/humanise-yang-mills at commit 27b188bd677010487ccdb76e62cb8c9aa09434fe"
@@ -164,8 +168,8 @@ sources:
       Parallel work, unrefereed. After translation, the spectral step of its
       Proposition 2.1 (decay of correlations on a dense class implies a gap)
       is the dense-set step in CollarReduction, which is not compared;
-      compared statement 3 contains it as its special case with constant
-      trial sequences, and statements 4, 5, 7, 9 and 10 contain it likewise
+      compared statement 1 contains it as its special case with constant
+      trial sequences, and statements 2, 3, 5, 7 and 8 contain it likewise
       (README section 3). Its Prop. 13.7, Thm 6.3 and Thm B
       reduce a box influence criterion to clustering by the same
       mechanism as the written argument of README section 7, in greater
@@ -191,26 +195,25 @@ related_formalizations:
       ('one direction of Proposition 2.1'), which, after translation, is the
       dense-set step here and is not compared. The counterpart we found is
       OpenAIBridgeGap.gap_of_cluster (a dense span, and a decay constant for
-      each pair of vectors). Compared statement 3 contains a diagonal-only
+      each pair of vectors). Compared statement 1 contains a diagonal-only
       form of it (README section 3). We read the statements only; the two
       formalizations are not compared at signature level. Not imported or
       used here.
 
 status:
   scope: >-
-    Formalized, twenty-one compared theorems, hypotheses inline. (1)-(2)
-    log-convex sequences with an eventual geometric bound obey the sharp
-    bound, stable under pointwise limits; (3) cofinal trial word moments;
-    (4)-(5) relative shell losses, infinite and finite windows; (6)-(7)
-    restarted budgets; (8)-(9) two-collar budgets; (10) future-only
-    full-separation budgets; (11) the
-    two-collar counterexample, exact arithmetic (its decay bound for every
-    noise level d >= 0); (12)-(14) its Hilbert-space model at d = 0; (15) the
-    retention bound in operator-norm form; (16)-(19) the collar-move
-    identities on finite spaces; (20)-(21) the two-collar inequality and
-    geometric decay from a threshold-ratio floor, on finite spaces. (3)-(5), (7), (9) and (10) are proved through a
-    dense-set step (a common geometric rate on a dense set bounds a
-    self-adjoint operator), proved in CollarReduction and not compared.
+    Formalized, sixteen compared theorems, hypotheses inline. (1) cofinal
+    trial word moments; (2)-(3) relative shell losses, infinite and finite
+    windows; (4)-(5) restarted budgets; (6)-(7) two-collar budgets; (8)
+    future-only full-separation budgets; (9) the two-collar counterexample,
+    exact arithmetic (its decay bound for every noise level d >= 0);
+    (10)-(12) its Hilbert-space model at d = 0; (13) the retention bound in
+    operator-norm form; (14) the collar-move chain on finite spaces;
+    (15)-(16) the two-collar inequality and geometric decay from a
+    threshold-ratio floor, on finite spaces. (1)-(3), (5), (7) and (8) are
+    proved through a dense-set step (a common geometric rate on a dense set
+    bounds a self-adjoint operator), proved in CollarReduction and not
+    compared.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -244,7 +247,7 @@ automation:
       framework: "ChatGPT, with access to the author's working folder"
       tool_setup: >-
         Astra drafted and built the Lean modules CollarReduction (statements
-        1-10, the dense-set step and the auxiliary lemmas) and BufferInterlacing
+        1-8, the dense-set step, the log-convex lemmas and the auxiliary lemmas) and BufferInterlacing
         (two lemmas, not compared) against Lean 4.31.0 and Mathlib fabf563a, wrote them into the
         author's working folder, and supplied the written proofs and arguments
         credited to it in the README. Astra is one assistant throughout: the
@@ -269,31 +272,32 @@ fidelity:
   divergences: >-
     (a) ABSTRACTION. No statement mentions sigma-algebras, a lattice, a gauge
     group or a limit. Predictors are arbitrary sequences of vectors in
-    seminormed groups (statements 5, 7, 9) or of reals (4, 6, 8, 10); trial
+    seminormed groups (statements 3, 5, 7) or of reals (2, 4, 6, 8); trial
     moments are arbitrary reals converging along a filter to
     Re <w, T^(2n) w>. (b) ONE RATE. Each reduction needs one rate common to
     all words and trial levels; prefactors may depend on the word. In
-    statements 5, 7, 9 and 10 each word has one bound on the initial size
-    (and, in 10, one coefficient C) that serves every window. (c) THE
-    COUNTEREXAMPLE. Statement 11 is exact arithmetic on the coefficients, and its
+    statements 3, 5, 7 and 8 each word has one bound on the initial size
+    (and, in 8, one coefficient C) that serves every window. (c) THE
+    COUNTEREXAMPLE. Statement 9 is exact arithmetic on the coefficients, and its
     decay bound v j <= (1/4)^j Var F is proved for every noise level d >= 0.
-    That v j is the future-only predictor variance (12-14) is proved at
+    That v j is the future-only predictor variance (10-12) is proved at
     d = 0 only. That Gaussian conditional
     expectation is orthogonal projection onto the closed linear span, and
-    the Markov identity giving hypothesis hmarkov of (15), are modelling
+    the Markov identity giving hypothesis hmarkov of (13), are modelling
     steps outside the kernel.
   notes: >-
     The proof modules CollarReduction, BufferInterlacing,
     TwoCollarCounterexample and FiniteThreshold carry the full development;
-    the Challenge definitions of statements 11-21 are definitionally equal to
+    the Challenge definitions of statements 9-16 are definitionally equal to
     the module definitions (Solution carries private rfl bridges for eight of
-    the twelve definitions of statements 11-15).
-    (d) FINITE SPACES. Statements 16-21 are on a finite type with
+    the twelve definitions of statements 9-13).
+    (d) FINITE SPACES. Statements 14-16 are on a finite type with
     nonnegative, unnormalised weights; conditioning is on the fibres of a
     map. The continuous case, the optimal constant 2/sqrt 3 and the
-    application to the stopped law are not formalized. The four auxiliary
-    lemmas of CollarReduction, the two fixed-buffer lemmas of
-    BufferInterlacing and the three classical level-set lemmas of
+    application to the stopped law are not formalized. The two log-convex
+    lemmas and four auxiliary lemmas of CollarReduction, the two
+    fixed-buffer lemmas of BufferInterlacing, and the three
+    conditional-variance facts and three classical level-set lemmas of
     FiniteThreshold are proved but not compared (README section 10).
 
 review:
@@ -307,16 +311,6 @@ review:
 alignment:
   namespace: "YMCollarReduction"
   statements:
-    - source: "elementary: eventual geometric bound on a log-convex sequence is sharp"
-      lean: "YMCollarReduction.logConvex_geometric_bound"
-      module: "Solution"
-      status: "proved"
-      note: "b n <= b 0 * q^n for all n."
-    - source: "elementary: the sharp bound passes to pointwise limits"
-      lean: "YMCollarReduction.logConvex_geometric_limit"
-      module: "Solution"
-      status: "proved"
-      note: "Constants and cutoffs may vary along the family."
     - source: "this work: cofinal trial word moments on a dense linear span"
       lean: "YMCollarReduction.norm_le_of_cofinal_trial_word_moments"
       module: "Solution"
@@ -382,22 +376,6 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "||P_K F||^2 <= q^(2j) ||F||^2."
-
-    - source: "elementary: the least frozen-data prediction error (finite spaces)"
-      lean: "YMCollarReduction.A1_W_isLeast"
-      module: "Solution"
-      status: "proved"
-      note: "W p c Y = E Var(Y | c) is the minimum of sum p (Y - b o c)^2."
-    - source: "elementary: the heat bath displaces the predictor by exactly 2W (finite spaces)"
-      lean: "YMCollarReduction.A2_heatBath"
-      module: "Solution"
-      status: "proved"
-      note: "Same-cell independent redraw."
-    - source: "elementary: every same-cell coupling displaces it by at most 4W (finite spaces)"
-      lean: "YMCollarReduction.A3_coupling_le"
-      module: "Solution"
-      status: "proved"
-      note: "Both marginals p, support on same-cell pairs."
     - source: "this work: the collar-move chain W_g <= E Var(Y_j | C) <= v_j - v_{j+2} (finite spaces)"
       lean: "YMCollarReduction.A4_collar"
       module: "Solution"
