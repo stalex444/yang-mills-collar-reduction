@@ -45,9 +45,9 @@ Every item below carries one of seven labels. §8 uses its own short labels, def
 | `CollarReduction.lean` | The reduction: statements 1–8 below, the dense-set step through which statements 1–3, 5, 7 and 8 are proved and the two log-convex lemmas (§3), and four auxiliary lemmas (§10). |
 | `BufferInterlacing.lean` | Two lemmas, proved but not compared (§10): a rank-one boundary subtraction keeps a witness to the second mode. |
 | `TwoCollarCounterexample.lean` | Statements 9–13: a gapped model in which the uniform two-collar inequality fails. |
-| `FiniteThreshold.lean` | Statements 14–16: the collar-move chain and the two-collar inequality on finite probability spaces (§6); also three standard conditional-variance facts and three classical lemmas, proved but not compared (§6.1(e), §6.2(b), §10). |
-| `Challenge.lean` | The sixteen compared statements, with `sorry` as proof. Imports Mathlib only. |
-| `Solution.lean` | The same sixteen statements, proved by transfer from `CollarReduction.lean`, `TwoCollarCounterexample.lean` and `FiniteThreshold.lean`. |
+| `FiniteThreshold.lean` | The collar-move chain and the two-collar inequality on finite probability spaces (§6), three standard conditional-variance facts and three classical lemmas. All proved, none compared (§6.1(e), §6.2(b), §10). |
+| `Challenge.lean` | The thirteen compared statements, with `sorry` as proof. Imports Mathlib only. |
+| `Solution.lean` | The same thirteen statements, proved by transfer from `CollarReduction.lean` and `TwoCollarCounterexample.lean`. |
 | `comparator.json`, `formalization.yaml` | Machine-readable list of the compared statements; project metadata (schema v0.4). |
 | `BUILD.txt` | Toolchain, build commands and results, axiom audit, statement-identity check, file hashes. |
 
@@ -252,11 +252,12 @@ measured by `p_A = Pr(A | H)` and the ratio `E[p_A(1 − p_A)]/Pr A`.
   copy of `Y` given `H`. Then `J = E|φ(Y) − φ(Y′)|/(2v_j)` satisfies `ε/2 ≤ J ≤ (2/√3)√ε`. So `J`
   is equivalent to the loss up to a square root. A bound on `J` restates the loss; it is not
   progress on it.
-- **(d) Proved in Lean, on finite probability spaces.** Compared (statements 15–16 below): the
+- **(d) Proved in Lean, on finite probability spaces; not compared.** In `FiniteThreshold.lean`
+  (`B4_two_collar`, `B4_geometric`; table in §6.2): the
   two-collar inequality with `t = (√(9 − 4η) − 1)/2 ∈ [(√5 − 1)/2, 1)`, and geometric decay through
-  statement 6. Proved in `FiniteThreshold.lean` but not compared, because they are the classical
+  statement 6. Also proved there, as the classical
   argument of (e) (§10): the energy floor with `η = 1 − √(1 − κ²)`, for any centring `m`
-  (`B4_energy_floor`, through which statements 15–16 are proved); its ratio form (`B3_ratio`); and the
+  (`B4_energy_floor`, through which `B4_two_collar` and `B4_geometric` are proved); its ratio form (`B3_ratio`); and the
   `√(ε(2 − ε))` branch of (a) (`threshold_exists`). The other steps of (e)'s nested-predictor
   argument, namely the energy floor's instance for each predictor, the total-variance identity and
   `v_{j+1} ≤ v_j`, are proved there too and not compared (§10).
@@ -266,7 +267,7 @@ measured by `p_A = Pr(A | H)` and the ratio `E[p_A(1 − p_A)]/Pr A`.
 - **(e) The classical argument behind (d), and what is added to it.** The bound behind (d) is the
   classical level-set (Cheeger) argument with its sharp constant, written here for one reversible
   kernel on a finite space. Its three lemmas are therefore proved but not compared (§10).
-  Statements 15–16 are what is added.
+  `B4_two_collar` and `B4_geometric` are what is added; they too are proved and not compared.
   - **The kernel.** The same-cell redraw, which draws a new point from `p` restricted to the current
     cell of `H`, is a reversible Markov kernel with stationary measure `p`. Lean uses its edge weight
     `K(ω, ω′) = p(ω) p(ω′)/p(cell)`: symmetric (`K_symm`), with marginals `p` (`K_row`, `K_col`). Its
@@ -292,15 +293,15 @@ measured by `p_A = Pr(A | H)` and the ratio `E[p_A(1 − p_A)]/Pr A`.
     centre by sign; either way each tail-side threshold then has mass at most `1/2`. Here the ratio is
     normalized by `Pr A` alone, so any centring `m` works. That is also classical: Lawler and Sokal,
     Theorem 3.1 (constant `κ²/2`), and, with the sharp constant, Chen and Wang, Theorem 1.1.
-  - **What is added: nested conditional predictors (statements 15–16).** Take `Y = M_j = E[F | G_j]`
+  - **What is added: nested conditional predictors (`B4_two_collar`, `B4_geometric`; proved, not compared).** Take `Y = M_j = E[F | G_j]`
     and `H = G_{j+2}`. Along the refining chain the predictors are orthogonal projections, so
     `W(M_j) = E Var(M_j | G_{j+2}) = v_j − v_{j+2}` (`chain_pythagoras`; proved, not compared, §10).
     With `F` centred, `Σ p (Y − m)² ≥ v_j` for every `m`. So the classical energy floor becomes the
     two-collar contraction `v_{j+2} ≤ (1 − η) v_j` (with the total-variance identity; both proved, not
     compared, §10). Together with `v_{j+1} ≤ v_j` (likewise) it gives
-    `v_{j+1} + v_{j+2} ≤ (2 − η) v_j = (t + t²) v_j`, with `t = (√(9 − 4η) − 1)/2 < 1`: statement 15.
-    With `v_{j+1} ≤ v_j` and `0 ≤ v_0` these are the hypotheses of statement 6, which the reduction consumes (statements 6–7); statement
-    16 is the resulting geometric decay. We did not find this step in the sources cited here. The
+    `v_{j+1} + v_{j+2} ≤ (2 − η) v_j = (t + t²) v_j`, with `t = (√(9 − 4η) − 1)/2 < 1`: `B4_two_collar`.
+    With `v_{j+1} ≤ v_j` and `0 ≤ v_0` these are the hypotheses of statement 6, which the reduction consumes (statements 6–7); `B4_geometric`
+    is the resulting geometric decay. We did not find this step in the sources cited here. The
     finite-space formalization is also this entry's; the pinned Mathlib has no Cheeger inequality.
   - **Sources.** J. Cheeger, "A lower bound for the smallest eigenvalue of the Laplacian", in
     *Problems in Analysis* (R. C. Gunning, ed.), Princeton Univ. Press, 1970, pp. 195–199,
@@ -337,7 +338,7 @@ Let `G` be the manuscript's good-field event and `C ⊇ H` the frozen data. Defi
     `4W_g`.
   - **The chain.** `W_g ≤ E Var(Y | C) ≤ E Var(Y | H) = v_j − v_{j+2}`. Hence a uniform floor
     `W_g ≥ c·v_j` with `c > 0` gives `v_{j+2} ≤ (1 − c) v_j`.
-- **(b) Proved in Lean, on finite probability spaces.** The chain is statement 14 below. The minimiser,
+- **(b) Proved in Lean, on finite probability spaces; not compared.** The chain is `A4_collar` below. The minimiser,
   the exact `2W` and the `4W` bound are standard facts about conditional variance; they are proved in
   `FiniteThreshold.lean` and not compared (§10). The continuous heat bath, and the heat bath for
   the manuscript's law, are not formalized; they rest on the written proof of (a).
@@ -374,19 +375,19 @@ Let `G` be the manuscript's good-field event and `C ⊇ H` the frozen data. Defi
     small: about `β ≲ 10⁻¹¹/b` for block parameter `L = 3` and averaging order `j = 1`. It is a strong-coupling
     base case, not E's regime.
 
-**The finite-space statements in Lean.** All are on a finite type `Ω` with nonnegative,
+**The finite-space theorems in Lean (proved in `FiniteThreshold.lean`, not compared).** All are on a finite type `Ω` with nonnegative,
 unnormalised weights `p`, conditioning on the fibres of maps ("frozen data"). `W p c Y = E Var(Y | c)`.
-Statement 14 contains two standard facts as special cases: with `C = c_j` it gives `v_{j+2} ≤ v_j`, and
+`A4_collar` contains two standard facts as special cases: with `C = c_j` it gives `v_{j+2} ≤ v_j`, and
 with `C = c_{j+2}` the inequality half of the total-variance identity. What it adds is frozen data `C`
 finer than `c_{j+2}` and the good event `G`.
 The three standard facts of (b), the minimiser, the exact `2W` and the `4W` bound, are proved there
 and not compared (§10).
 
-| # | Lean name | Statement (informal; the Lean statement is authoritative) |
-|---|---|---|
-| 14 | `A4_collar` | On a refining chain `c_j`, with `Y_j = E[F | c_j]` and `v_j = E Y_j²`: for frozen data `C` finer than `c_{j+2}` and any event `G`, `W(p·1_G, C, Y_j) ≤ W(p, C, Y_j) ≤ v_j − v_{j+2}`. |
-| 15 | `B4_two_collar` | On a refining chain `c_j` with centred `F`: if at every `j` each tail-side threshold of `Y_j` about `m_j` of positive mass has ratio `W p c_{j+2} (1_A) / Pr p A ≥ κ > 0`, then, with `η = 1 − √(1 − κ²)` and `t = (√(9 − 4η) − 1)/2`: `0 < η ≤ 1`, `(√5 − 1)/2 ≤ t < 1`, and `v_{j+1} + v_{j+2} ≤ (t + t²) v_j` for every `j`. Its steps, `v_{j+1} ≤ v_j`, `v_{j+2} = v_j − E Var(Y_j | c_{j+2})` and `η v_j ≤ E Var(Y_j | c_{j+2})`, are proved but not compared (§10). |
-| 16 | `B4_geometric` | Under the same hypotheses, `v_N ≤ t^N · (v_0 / t)` for every `N`. |
+| Lean name | Statement (informal; the Lean statement is authoritative) |
+|---|---|
+| `FiniteThreshold.A4_collar` | On a refining chain `c_j`, with `Y_j = E[F | c_j]` and `v_j = E Y_j²`: for frozen data `C` finer than `c_{j+2}` and any event `G`, `W(p·1_G, C, Y_j) ≤ W(p, C, Y_j) ≤ v_j − v_{j+2}`. |
+| `FiniteThreshold.B4_two_collar` | On a refining chain `c_j` with centred `F`: if at every `j` each tail-side threshold of `Y_j` about `m_j` of positive mass has ratio `W p c_{j+2} (1_A) / Pr p A ≥ κ > 0`, then, with `η = 1 − √(1 − κ²)` and `t = (√(9 − 4η) − 1)/2`: `0 < η ≤ 1`, `(√5 − 1)/2 ≤ t < 1`, and `v_{j+1} + v_{j+2} ≤ (t + t²) v_j` for every `j`. Its steps, `v_{j+1} ≤ v_j`, `v_{j+2} = v_j − E Var(Y_j | c_{j+2})` and `η v_j ≤ E Var(Y_j | c_{j+2})`, are among its conclusions (§10). |
+| `FiniteThreshold.B4_geometric` | Under the same hypotheses, `v_N ≤ t^N · (v_0 / t)` for every `N`. |
 
 ### 6.3 A nonabelian witness (written proof (A); the orientation average re-derived by hand)
 
@@ -522,7 +523,7 @@ criterion).**
   - its own Lean formalization (github.com/anaxia-research/4Y-M, at commit `47372808` of 25 November
     2026; MIT, Lean 4.33). We read its README and statement list only. Its README states that it
     formalizes the paper's finite, algebraic and numerical parts. By name and description, its
-    statement list overlaps none of our 16 compared statements and has no Lean entry for Thm 25.6.
+    statement list overlaps none of our 13 compared statements and has no Lean entry for Thm 25.6.
 - The successor's abstract states a conditional SU(2) theorem: a gap in every Wightman continuum
   limit in which the thermal pressure of one box of fixed physical size stays below an explicit
   constant.
@@ -737,22 +738,22 @@ with cancelling collars has been exhibited.
 
 ## 10. Lemmas proved in Lean but not compared
 
-These fourteen lemmas are not compared. The eight of `BufferInterlacing.lean` and `CollarReduction.lean`
+These fourteen lemmas are not compared, and neither are the three finite-space theorems of §6
+(`FiniteThreshold.A4_collar`, `B4_two_collar`, `B4_geometric`). The eight of `BufferInterlacing.lean` and `CollarReduction.lean`
 were drafted in Lean by Astra, and the six of `FiniteThreshold.lean` by Claude (§11). Eight of them are
 standard facts that the compared set left out because their claims are prior work: the two
 log-convex lemmas, the three classical level-set lemmas (§6.1(e)) and the three conditional-variance
-facts. Four further conclusions of `FiniteThreshold.B4_two_collar`, the fuller theorem behind statement
-15, are also not compared (first item below).
+facts. `FiniteThreshold.B4_two_collar` has seven conclusions (first item below).
 
-- `FiniteThreshold.lean` proves the classical level-set (Cheeger) lemmas of §6.1(e); statements 15–16
+- `FiniteThreshold.lean` proves the classical level-set (Cheeger) lemmas of §6.1(e); `B4_two_collar` and `B4_geometric`
   are proved through the second. `B3_ratio`: for `u ≥ 0` with `Σ p u² > 0`, every lower bound `κ` of
   the ratios of the level sets `{u² ≥ a}`, `a > 0`, of positive mass satisfies `κ ≤ √(r(2 − r))`,
   `r = W p h u / Σ p u²`. `B4_energy_floor`: if every tail-side threshold about `m` of positive mass
   has ratio `≥ κ > 0`, then `(1 − √(1 − κ²)) Σ p (Y − m)² ≤ W p h Y`. `threshold_exists`: if
   `W p h Y ≤ ε Σ p (Y − m)²` with `ε ≤ 1` and `Σ p (Y − m)² > 0`, some tail-side threshold of positive
-  mass has ratio at most `√(ε(2 − ε))`. Statement 15 takes its three conclusions from a fuller theorem
-  there, `FiniteThreshold.B4_two_collar`, through which statement 16 is also proved. Its other four
-  conclusions are not compared: `v_{j+1} ≤ v_j`, `v_{j+2} = v_j − W p c_{j+2} Y_j` (`chain_pythagoras`),
+  mass has ratio at most `√(ε(2 − ε))`. `FiniteThreshold.B4_two_collar` gives `0 < η ≤ 1`, `(√5 − 1)/2 ≤ t < 1` and the two-collar
+  inequality, and `B4_geometric` is proved through it. Its other four
+  conclusions are: `v_{j+1} ≤ v_j`, `v_{j+2} = v_j − W p c_{j+2} Y_j` (`chain_pythagoras`),
   the bound `η v_j ≤ W p c_{j+2} Y_j`, from `B4_energy_floor`'s instance for each predictor and the
   centring of `F`, and `0 ≤ v_0`.
 - `FiniteThreshold.lean` also proves three standard facts about conditional variance on finite spaces
@@ -821,7 +822,7 @@ endorsement.
   - **Claude** (Anthropic, in Claude Code) drafted:
     - the limit passage of §4;
     - the Lean modules `TwoCollarCounterexample.lean` (statements 9–13) and
-      `FiniteThreshold.lean` (statements 14–16, and the three conditional-variance facts and three classical lemmas of §10);
+      `FiniteThreshold.lean` (the three finite-space theorems of §6, and the three conditional-variance facts and three classical lemmas of §10);
     - the stage-1 analysis of §8: the geometry, the vanishing and tube lemmas, the window lemma, Theorems 1, 1′, C
       and A, Corollary S, Props 1–4 and the sign-control argument. It answers a question posed in Astra's heat-bath reply (§6.2(e)) and starts
       from that reply's exact identities and its criterion for one-collar contraction. Its vanishing lemma carries an
@@ -836,7 +837,7 @@ endorsement.
   - Steps not checked are named where they matter.
   - No human has refereed any of the written proofs.
   - None of them is formalized, with two exceptions: the two-collar counterexample, only in part
-    (§9, 'Outside the kernel'), and the finite-space halves of §6.1–§6.2 (statements 14–16 and the lemmas of §6.1(e) and §6.2(b)).
+    (§9, 'Outside the kernel'), and the finite-space halves of §6.1–§6.2 (the three finite-space theorems and the lemmas of §6.1(e) and §6.2(b)).
 - **The stage-1 analysis of §8** was re-checked in three parts (§8.1, §8.2, §8.3), each step by step, in separate
   AI-assisted (Claude) review sessions. Their scripts were re-run, except the last three lines of one long
   exhaustive check behind Theorem C, which the review covered with independent controls. Two items were not
@@ -857,12 +858,12 @@ lake build
 ```
 
 - Lean `leanprover/lean4:v4.35.0-rc2`; Mathlib `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
-- The full build passes. Its only warnings are the sixteen `declaration uses 'sorry'` warnings of
+- The full build passes. Its only warnings are the thirteen `declaration uses 'sorry'` warnings of
   `Challenge.lean`. There is no `sorry`, `admit`, `native_decide` or custom axiom outside
   `Challenge.lean`.
 - `#print axioms` gives exactly `[propext, Classical.choice, Quot.sound]` for each of the
-  sixteen compared statements and for the 48 module theorems whose axioms the build prints.
-- The sixteen statements and twenty-three definitions of `Challenge.lean` and `Solution.lean`
+  thirteen compared statements and for the 48 module theorems whose axioms the build prints.
+- The thirteen statements and twelve definitions of `Challenge.lean` and `Solution.lean`
   elaborate to identical terms up to binder names (see `BUILD.txt`).
 
 ## License

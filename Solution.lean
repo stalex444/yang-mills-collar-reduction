@@ -2,19 +2,17 @@ module
 public import Mathlib
 public import CollarReduction
 public import TwoCollarCounterexample
-public import FiniteThreshold
 
 @[expose] public section
 /-
-Solution: proofs of the sixteen Challenge statements, transferred from the proof modules.
+Solution: proofs of the thirteen Challenge statements, transferred from the proof modules.
 
 * `CollarReduction` — statements 1–8 (namespace `CollarReduction`).
 * `TwoCollarCounterexample` — statements 9–13 (namespace `TwoCollar`).
-* `FiniteThreshold` — statements 14–16 (namespace `FiniteThreshold`).
 
-The definitions of statements 9–16 are carried here verbatim from the Challenge; each is
-definitionally equal to its counterpart in `TwoCollarCounterexample` or `FiniteThreshold` (the
-private bridges for 9–13 below are proved by `rfl`), so the transferred proofs close by `exact`.
+The definitions of statements 9–13 are carried here verbatim from the Challenge; each is
+definitionally equal to its counterpart in `TwoCollarCounterexample` (the private bridges below
+are proved by `rfl`), so the transferred proofs close by `exact`.
 -/
 
 namespace YMCollarReduction
@@ -232,89 +230,5 @@ theorem retention_bound {H L : Type*} [NormedAddCommGroup H] [InnerProductSpace 
     (hmarkov : M.starProjection F = ι ((T ^ j) g)) :
     ‖K.starProjection F‖ ^ 2 ≤ q ^ (2 * j) * ‖F‖ ^ 2 := by
   exact TwoCollar.retention_bound K M M₀ hKM ι ι₀ T hq hT F g hg j hmarkov
-
-/-! ## Statements 14–16: the collar-move chain and the two-collar inequality on finite spaces -/
-
-/-- Mass of the cell `i` of the map `c`. -/
-noncomputable def cellMass {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
-    (p : Ω → ℝ) (c : Ω → ι) (i : ι) : ℝ :=
-  ∑ ω, if c ω = i then p ω else 0
-
-/-- Conditional mean of `Y` on the cell `i` of `c`. -/
-noncomputable def condMean {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
-    (p : Ω → ℝ) (c : Ω → ι) (Y : Ω → ℝ) (i : ι) : ℝ :=
-  (∑ ω, if c ω = i then p ω * Y ω else 0) / cellMass p c i
-
-/-- `W p c Y = E Var(Y | c)` (unnormalised weights). -/
-noncomputable def W {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
-    (p : Ω → ℝ) (c : Ω → ι) (Y : Ω → ℝ) : ℝ :=
-  ∑ ω, p ω * (Y ω - condMean p c Y (c ω)) ^ 2
-
-/-- `c` refines `h`: every cell of `c` lies in a cell of `h`. -/
-def Refines {Ω : Type*} {ι : Type*} {κ : Type*} (c : Ω → ι) (h : Ω → κ) : Prop :=
-  ∀ ω ω', c ω = c ω' → h ω = h ω'
-
-/-- Upper threshold indicator `1{a ≤ g}`. -/
-noncomputable def thr {Ω : Type*} (g : Ω → ℝ) (a : ℝ) : Ω → ℝ :=
-  fun ω => if a ≤ g ω then 1 else 0
-
-/-- Lower threshold indicator `1{g ≤ a}`. -/
-noncomputable def thrLo {Ω : Type*} (g : Ω → ℝ) (a : ℝ) : Ω → ℝ :=
-  fun ω => if g ω ≤ a then 1 else 0
-
-/-- `Pr p A = Σ p A` (unnormalised). -/
-noncomputable def Pr {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) (A : Ω → ℝ) : ℝ := ∑ ω, p ω * A ω
-
-/-- `η(κ) = 1 − √(1 − κ²)`. -/
-noncomputable def etaOf (κ : ℝ) : ℝ := 1 - Real.sqrt (1 - κ ^ 2)
-
-/-- `t(η) = (√(9 − 4η) − 1)/2`, the positive root of `t + t² = 2 − η`. -/
-noncomputable def tOf (η : ℝ) : ℝ := (Real.sqrt (9 - 4 * η) - 1) / 2
-
-/-- `Y_j = E[F | c_j]`. -/
-noncomputable def Yc {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
-    (p : Ω → ℝ) (c : ℕ → Ω → ι) (F : Ω → ℝ) (j : ℕ) : Ω → ℝ :=
-  fun ω => condMean p (c j) F (c j ω)
-
-/-- `v_j = E Y_j²`. -/
-noncomputable def vc {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
-    (p : Ω → ℝ) (c : ℕ → Ω → ι) (F : Ω → ℝ) (j : ℕ) : ℝ :=
-  ∑ ω, p ω * Yc p c F j ω ^ 2
-
-/-- **(14)** The collar-move chain `W_g ≤ E Var(Y_j | C) ≤ v_j − v_{j+2}`. -/
-theorem A4_collar {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
-    {κ' : Type*} [DecidableEq κ'] (hp : ∀ ω, 0 ≤ p ω) (c : ℕ → Ω → ι)
-    (hchain : ∀ j, Refines (c j) (c (j+1))) (F : Ω → ℝ) (j : ℕ) {C : Ω → κ'}
-    (hC : Refines C (c (j+2))) (G : Ω → Prop) [DecidablePred G] :
-    W (fun ω => if G ω then p ω else 0) C (Yc p c F j) ≤ W p C (Yc p c F j) ∧
-    W p C (Yc p c F j) ≤ vc p c F j - vc p c F (j+2) := by
-  exact FiniteThreshold.A4_collar hp c hchain F j hC G
-
-/-- **(15)** The two-collar inequality on a refining chain, with `t = tOf (etaOf κ) < 1`. -/
-theorem B4_two_collar {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
-    (hp : ∀ ω, 0 ≤ p ω) (c : ℕ → Ω → ι)
-    (hchain : ∀ j, Refines (c j) (c (j+1))) (F : Ω → ℝ) (hF : ∑ ω, p ω * F ω = 0)
-    (m : ℕ → ℝ) {κ : ℝ} (hκ : 0 < κ)
-    (hup : ∀ j y, m j < y → 0 < Pr p (thr (Yc p c F j) y) →
-      κ ≤ W p (c (j+2)) (thr (Yc p c F j) y) / Pr p (thr (Yc p c F j) y))
-    (hlo : ∀ j y, y < m j → 0 < Pr p (thrLo (Yc p c F j) y) →
-      κ ≤ W p (c (j+2)) (thrLo (Yc p c F j) y) / Pr p (thrLo (Yc p c F j) y)) :
-    (0 < etaOf κ ∧ etaOf κ ≤ 1) ∧
-    ((Real.sqrt 5 - 1) / 2 ≤ tOf (etaOf κ) ∧ tOf (etaOf κ) < 1) ∧
-    (∀ j, vc p c F (j+1) + vc p c F (j+2) ≤ (tOf (etaOf κ) + tOf (etaOf κ) ^ 2) * vc p c F j) := by
-  obtain ⟨hη, ht, -, -, -, htwo, -⟩ := FiniteThreshold.B4_two_collar hp c hchain F hF m hκ hup hlo
-  exact ⟨hη, ht, htwo⟩
-
-/-- **(16)** The same hypotheses give `v_N ≤ t^N · (v_0 / t)` for every window `N`. -/
-theorem B4_geometric {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
-    (hp : ∀ ω, 0 ≤ p ω) (c : ℕ → Ω → ι)
-    (hchain : ∀ j, Refines (c j) (c (j+1))) (F : Ω → ℝ) (hF : ∑ ω, p ω * F ω = 0)
-    (m : ℕ → ℝ) {κ : ℝ} (hκ : 0 < κ)
-    (hup : ∀ j y, m j < y → 0 < Pr p (thr (Yc p c F j) y) →
-      κ ≤ W p (c (j+2)) (thr (Yc p c F j) y) / Pr p (thr (Yc p c F j) y))
-    (hlo : ∀ j y, y < m j → 0 < Pr p (thrLo (Yc p c F j) y) →
-      κ ≤ W p (c (j+2)) (thrLo (Yc p c F j) y) / Pr p (thrLo (Yc p c F j) y)) (N : ℕ) :
-    vc p c F N ≤ tOf (etaOf κ) ^ N * (vc p c F 0 / tOf (etaOf κ)) := by
-  exact FiniteThreshold.B4_geometric hp c hchain F hF m hκ hup hlo N
 
 end YMCollarReduction

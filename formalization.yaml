@@ -20,12 +20,12 @@ project:
     imply that form. That Gaussian conditional expectation is this
     projection, the application of the abstract retention bound to the
     model, and the same plateau shape for the bounded sign are supplied outside
-    the kernel. On
+    the kernel. Proved here but not compared, on
     finite probability spaces: the collar-move chain (the conditional
     variance given finer frozen data, also on a good event, is bounded by
     the two-collar loss), and the two-collar inequality with geometric decay
     from a floor on threshold ratios, through the classical level-set
-    (Cheeger) bound, which is proved here but not compared. This entry does not prove the mass gap and
+    (Cheeger) bound. This entry does not prove the mass gap and
     constructs no gauge theory; the estimate on the actual stopped law is
     open.
   authors:
@@ -46,18 +46,20 @@ sources:
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      The sixteen compared statements are first presented in this
+      The thirteen compared statements are first presented in this
       development: the reduction of a transfer gap to collar decay
-      (statements 1-8), the two-collar counterexample (9-13), the collar-move
-      chain (14) and the two-collar inequality from a threshold-ratio floor
-      (15-16). Standard facts whose claims are prior work are proved in this
+      (statements 1-8) and the two-collar counterexample (9-13). Also first
+      presented here, proved and not compared, on finite spaces: the
+      collar-move chain (A4_collar) and the two-collar inequality from a
+      threshold-ratio floor (B4_two_collar, B4_geometric), all in
+      FiniteThreshold. Standard facts whose claims are prior work are proved in this
       repository but are not compared (README section 10): two log-convex
       sequence lemmas (statement 1 is proved through the first); three facts
       about conditional variance on finite spaces, among them the
       finite-space case of the least-squares characterization of conditional
       expectation (Durrett, below); and the classical level-set (Cheeger)
       bound (B3_ratio, B4_energy_floor and threshold_exists; Chung and Chen
-      and Wang, below; README section 6.1(e)). Statements 15-16 apply that
+      and Wang, below; README section 6.1(e)). B4_two_collar and B4_geometric apply that
       bound to nested conditional predictors; its instance for each
       predictor of the chain, the total-variance identity and the decrease
       of the predictor variances are proved here and not compared; the
@@ -111,7 +113,8 @@ sources:
       The classical sharp level-set (Cheeger) energy bound and its
       coarea/Cauchy-Schwarz proof. That bound and its intermediate lemmas
       (B3_ratio, B4_energy_floor, threshold_exists) are proved in this
-      repository and not compared. Statements 15-16 are proved by applying
+      repository and not compared. B4_two_collar and B4_geometric
+      (FiniteThreshold; proved, not compared) are proved by applying
       it, through B4_energy_floor, to nested conditional predictors, whose
       energy is the two-collar variance loss, and obtain geometric decay
       through statement 6; the bound's instance for each predictor and that
@@ -128,7 +131,8 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       The sharp energy bound for general symmetric forms and its
-      coarea/Cauchy-Schwarz proof. Statements 15-16 use that bound, proved in
+      coarea/Cauchy-Schwarz proof. B4_two_collar and B4_geometric
+      (FiniteThreshold; proved, not compared) use that bound, proved in
       this repository and not compared, for the reversible same-cell redraw
       kernel and then for nested conditional predictors, as explained in
       README section 6.1(e); the nested-predictor application and its use in
@@ -243,7 +247,7 @@ related_formalizations:
       47372808 (25 November 2026). Its README states that it formalizes the
       paper's finite, algebraic and numerical parts. We read its README and
       statement list only; by name and description that list overlaps none
-      of the sixteen compared statements (README section 7). Not imported or
+      of the thirteen compared statements (README section 7). Not imported or
       used here.
   - id: "https://github.com/lluiseriksson/THE-ERIKSSON-PROGRAMME"
     relationship: "independent"
@@ -257,7 +261,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized, sixteen compared theorems, hypotheses inline. (1) cofinal
+    Formalized, thirteen compared theorems, hypotheses inline. (1) cofinal
     trial word moments; (2)-(3) relative shell losses, infinite and finite
     windows; (4)-(5) restarted budgets; (6)-(7) two-collar budgets; (8)
     future-only full-separation budgets; (9) the two-collar counterexample,
@@ -265,9 +269,7 @@ status:
     are the zero-noise values and Var F increases with d, so the cases
     d > 0 follow from d = 0);
     (10)-(12) its Hilbert-space model at d = 0; (13) the retention bound in
-    operator-norm form; (14) the collar-move chain on finite spaces;
-    (15)-(16) the two-collar inequality and geometric decay from a
-    threshold-ratio floor, on finite spaces. (1)-(3), (5), (7) and (8) are
+    operator-norm form. (1)-(3), (5), (7) and (8) are
     proved through a dense-set step (a common geometric rate on a dense set
     bounds a self-adjoint operator), proved in CollarReduction and not
     compared.
@@ -347,19 +349,20 @@ fidelity:
   notes: >-
     The proof modules CollarReduction, BufferInterlacing,
     TwoCollarCounterexample and FiniteThreshold carry the full development;
-    the Challenge definitions of statements 9-16 are definitionally equal to
+    the Challenge definitions of statements 9-13 are definitionally equal to
     the module definitions (Solution carries private rfl bridges for eight of
     the twelve definitions of statements 9-13).
-    (d) FINITE SPACES. Statements 14-16 are on a finite type with
+    (d) FINITE SPACES (proved, not compared). FiniteThreshold.A4_collar,
+    B4_two_collar and B4_geometric are on a finite type with
     nonnegative, unnormalised weights; conditioning is on the fibres of a
     map. The continuous case, the optimal constant 2/sqrt 3 and the
     application to the stopped law are not formalized. The two log-convex
     lemmas and four auxiliary lemmas of CollarReduction, the two
     fixed-buffer lemmas of BufferInterlacing, and the three
     conditional-variance facts and three classical level-set lemmas of
-    FiniteThreshold are proved but not compared (README section 10). So are
-    four further conclusions of FiniteThreshold.B4_two_collar, from which
-    statement 15 takes its three: the decrease of the v j, the
+    FiniteThreshold are proved but not compared (README section 10). Besides
+    the ranges of eta and t and the two-collar inequality,
+    FiniteThreshold.B4_two_collar concludes the decrease of the v j, the
     total-variance identity, the level-set bound's instance for each
     predictor, and 0 <= v 0.
 
@@ -443,21 +446,6 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "||P_K F||^2 <= q^(2j) ||F||^2."
-    - source: "this work: the collar-move chain W_g <= E Var(Y_j | C) <= v_j - v_{j+2} (finite spaces)"
-      lean: "YMCollarReduction.A4_collar"
-      module: "Solution"
-      status: "proved"
-      note: "Good event G as weights p * 1_G; C finer than c_{j+2}."
-    - source: "this work: the two-collar inequality from a threshold-ratio floor (finite spaces)"
-      lean: "YMCollarReduction.B4_two_collar"
-      module: "Solution"
-      status: "proved"
-      note: "With eta = 1 - sqrt(1 - kappa^2) and t = (sqrt(9 - 4 eta) - 1)/2: 0 < eta <= 1, (sqrt 5 - 1)/2 <= t < 1, and v (j+1) + v (j+2) <= (t + t^2) v j."
-    - source: "this work: geometric decay on every window (finite spaces)"
-      lean: "YMCollarReduction.B4_geometric"
-      module: "Solution"
-      status: "proved"
-      note: "Through finite_two_collar_geometric."
 
 acknowledgements: >-
   Built on Mathlib and the Lean 4 toolchain. The construction the reduction

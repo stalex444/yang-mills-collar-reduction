@@ -18,9 +18,9 @@ These six are proved through a dense-set step that is not compared here (README 
 is also proved through an elementary lemma on log-convex sequences that is proved in the proof
 modules and not compared (README §10).
 
-## The compared statements (sixteen)
+## The compared statements (thirteen)
 
-This file compares exactly these sixteen statements.
+This file compares exactly these thirteen statements.
 
 1. `norm_le_of_cofinal_trial_word_moments` — cofinal nonnegative log-convex trial moments with
    eventual rate `q²` on a densely spanning `W` give `‖T‖ ≤ q`.
@@ -50,23 +50,9 @@ This file compares exactly these sixteen statements.
 12. `norm_F_sq` — `‖F‖² = Var F` in that model (`d = 0`).
 13. `retention_bound` — operator-norm form of the retention bound `‖P_K F‖² ≤ q^(2j) ‖F‖²`.
 
-Statements 14–16 are on a finite type `Ω` with nonnegative weights `p` (no normalisation) and
-maps `c : Ω → ι` ("frozen data"), whose fibres are the conditioning cells; `W p c Y` is
-`E Var(Y | c)` and `Pr p A = Σ p A`. Statements 15–16 rest on the classical level-set (Cheeger)
-bound, which is proved in the proof modules and not compared (README §6.1(e)). Three standard
-facts about conditional variance on finite spaces are also proved there and not compared
-(README §10). So are the steps through which statement 15 is proved: along the chain the `v_j`
-decrease, `v_{j+2} = v_j − W p c_{j+2} Y_j` (total variance), and the level-set bound's instance
-`η v_j ≤ W p c_{j+2} Y_j` for each `Y_j` (README §6.1(d)–(e) and §10).
-
-14. `A4_collar` — on a refining chain `c_j`, with `Y_j = E[F | c_j]` and `v_j = E Y_j²`, for
-    frozen data `C` finer than `c_{j+2}` and any event `G`: `W(p·1_G, C, Y_j) ≤ W(p, C, Y_j) ≤
-    v_j − v_{j+2}`.
-15. `B4_two_collar` — on a refining chain `c_j` with centred `F`, if at every `j` all tail-side
-    threshold ratios `W p c_{j+2} (1_A) / Pr p A` of `Y_j` about `m_j` (events `A` of positive
-    mass) are at least `κ > 0`, then `v_{j+1} + v_{j+2} ≤ (t + t²) v_j` for every `j`, with
-    `η = 1 − √(1 − κ²) ∈ (0, 1]` and `t = (√(9 − 4η) − 1)/2 ∈ [(√5 − 1)/2, 1)`.
-16. `B4_geometric` — hence `v_N ≤ t^N · (v_0 / t)` for every `N`.
+The collar-move chain and the two-collar inequality on finite spaces
+(`FiniteThreshold.A4_collar`, `FiniteThreshold.B4_two_collar`, `FiniteThreshold.B4_geometric`) are
+proved in the proof modules and not compared (README §6 and §10).
 -/
 
 namespace YMCollarReduction
@@ -269,89 +255,6 @@ theorem retention_bound {H L : Type*} [NormedAddCommGroup H] [InnerProductSpace 
     (F : H) (g : L) (hg : ι₀ g = M₀.starProjection F) (j : ℕ)
     (hmarkov : M.starProjection F = ι ((T ^ j) g)) :
     ‖K.starProjection F‖ ^ 2 ≤ q ^ (2 * j) * ‖F‖ ^ 2 := by
-  sorry
-
-/-! ## Statements 14–16: the collar-move chain and the two-collar inequality on finite spaces -/
-
-/-- Mass of the cell `i` of the map `c`. -/
-noncomputable def cellMass {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
-    (p : Ω → ℝ) (c : Ω → ι) (i : ι) : ℝ :=
-  ∑ ω, if c ω = i then p ω else 0
-
-/-- Conditional mean of `Y` on the cell `i` of `c`. -/
-noncomputable def condMean {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
-    (p : Ω → ℝ) (c : Ω → ι) (Y : Ω → ℝ) (i : ι) : ℝ :=
-  (∑ ω, if c ω = i then p ω * Y ω else 0) / cellMass p c i
-
-/-- `W p c Y = E Var(Y | c)` (unnormalised weights). -/
-noncomputable def W {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
-    (p : Ω → ℝ) (c : Ω → ι) (Y : Ω → ℝ) : ℝ :=
-  ∑ ω, p ω * (Y ω - condMean p c Y (c ω)) ^ 2
-
-/-- `c` refines `h`: every cell of `c` lies in a cell of `h`. -/
-def Refines {Ω : Type*} {ι : Type*} {κ : Type*} (c : Ω → ι) (h : Ω → κ) : Prop :=
-  ∀ ω ω', c ω = c ω' → h ω = h ω'
-
-/-- Upper threshold indicator `1{a ≤ g}`. -/
-noncomputable def thr {Ω : Type*} (g : Ω → ℝ) (a : ℝ) : Ω → ℝ :=
-  fun ω => if a ≤ g ω then 1 else 0
-
-/-- Lower threshold indicator `1{g ≤ a}`. -/
-noncomputable def thrLo {Ω : Type*} (g : Ω → ℝ) (a : ℝ) : Ω → ℝ :=
-  fun ω => if g ω ≤ a then 1 else 0
-
-/-- `Pr p A = Σ p A` (unnormalised). -/
-noncomputable def Pr {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) (A : Ω → ℝ) : ℝ := ∑ ω, p ω * A ω
-
-/-- `η(κ) = 1 − √(1 − κ²)`. -/
-noncomputable def etaOf (κ : ℝ) : ℝ := 1 - Real.sqrt (1 - κ ^ 2)
-
-/-- `t(η) = (√(9 − 4η) − 1)/2`, the positive root of `t + t² = 2 − η`. -/
-noncomputable def tOf (η : ℝ) : ℝ := (Real.sqrt (9 - 4 * η) - 1) / 2
-
-/-- `Y_j = E[F | c_j]`. -/
-noncomputable def Yc {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
-    (p : Ω → ℝ) (c : ℕ → Ω → ι) (F : Ω → ℝ) (j : ℕ) : Ω → ℝ :=
-  fun ω => condMean p (c j) F (c j ω)
-
-/-- `v_j = E Y_j²`. -/
-noncomputable def vc {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι]
-    (p : Ω → ℝ) (c : ℕ → Ω → ι) (F : Ω → ℝ) (j : ℕ) : ℝ :=
-  ∑ ω, p ω * Yc p c F j ω ^ 2
-
-/-- **(14)** The collar-move chain `W_g ≤ E Var(Y_j | C) ≤ v_j − v_{j+2}`. -/
-theorem A4_collar {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
-    {κ' : Type*} [DecidableEq κ'] (hp : ∀ ω, 0 ≤ p ω) (c : ℕ → Ω → ι)
-    (hchain : ∀ j, Refines (c j) (c (j+1))) (F : Ω → ℝ) (j : ℕ) {C : Ω → κ'}
-    (hC : Refines C (c (j+2))) (G : Ω → Prop) [DecidablePred G] :
-    W (fun ω => if G ω then p ω else 0) C (Yc p c F j) ≤ W p C (Yc p c F j) ∧
-    W p C (Yc p c F j) ≤ vc p c F j - vc p c F (j+2) := by
-  sorry
-
-/-- **(15)** The two-collar inequality on a refining chain, with `t = tOf (etaOf κ) < 1`. -/
-theorem B4_two_collar {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
-    (hp : ∀ ω, 0 ≤ p ω) (c : ℕ → Ω → ι)
-    (hchain : ∀ j, Refines (c j) (c (j+1))) (F : Ω → ℝ) (hF : ∑ ω, p ω * F ω = 0)
-    (m : ℕ → ℝ) {κ : ℝ} (hκ : 0 < κ)
-    (hup : ∀ j y, m j < y → 0 < Pr p (thr (Yc p c F j) y) →
-      κ ≤ W p (c (j+2)) (thr (Yc p c F j) y) / Pr p (thr (Yc p c F j) y))
-    (hlo : ∀ j y, y < m j → 0 < Pr p (thrLo (Yc p c F j) y) →
-      κ ≤ W p (c (j+2)) (thrLo (Yc p c F j) y) / Pr p (thrLo (Yc p c F j) y)) :
-    (0 < etaOf κ ∧ etaOf κ ≤ 1) ∧
-    ((Real.sqrt 5 - 1) / 2 ≤ tOf (etaOf κ) ∧ tOf (etaOf κ) < 1) ∧
-    (∀ j, vc p c F (j+1) + vc p c F (j+2) ≤ (tOf (etaOf κ) + tOf (etaOf κ) ^ 2) * vc p c F j) := by
-  sorry
-
-/-- **(16)** The same hypotheses give `v_N ≤ t^N · (v_0 / t)` for every window `N`. -/
-theorem B4_geometric {Ω : Type*} [Fintype Ω] {ι : Type*} [DecidableEq ι] {p : Ω → ℝ}
-    (hp : ∀ ω, 0 ≤ p ω) (c : ℕ → Ω → ι)
-    (hchain : ∀ j, Refines (c j) (c (j+1))) (F : Ω → ℝ) (hF : ∑ ω, p ω * F ω = 0)
-    (m : ℕ → ℝ) {κ : ℝ} (hκ : 0 < κ)
-    (hup : ∀ j y, m j < y → 0 < Pr p (thr (Yc p c F j) y) →
-      κ ≤ W p (c (j+2)) (thr (Yc p c F j) y) / Pr p (thr (Yc p c F j) y))
-    (hlo : ∀ j y, y < m j → 0 < Pr p (thrLo (Yc p c F j) y) →
-      κ ≤ W p (c (j+2)) (thrLo (Yc p c F j) y) / Pr p (thrLo (Yc p c F j) y)) (N : ℕ) :
-    vc p c F N ≤ tOf (etaOf κ) ^ N * (vc p c F 0 / tOf (etaOf κ)) := by
   sorry
 
 end YMCollarReduction

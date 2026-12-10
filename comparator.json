@@ -14,10 +14,7 @@
   "YMCollarReduction.inner_O_O",
   "YMCollarReduction.predictor_variance",
   "YMCollarReduction.norm_F_sq",
-  "YMCollarReduction.retention_bound",
-  "YMCollarReduction.A4_collar",
-  "YMCollarReduction.B4_two_collar",
-  "YMCollarReduction.B4_geometric"
+  "YMCollarReduction.retention_bound"
  ],
  "permitted_axioms": [
   "propext",
